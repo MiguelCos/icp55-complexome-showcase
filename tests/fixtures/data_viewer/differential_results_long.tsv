@@ -1,0 +1,4 @@
+method	entity_level	entity_id	protein_id	feature_id	apex	contrast	p_value	adjusted_p_value	q_value	effect_name	effect_value	log2fc	profile_area_log2FC	manhattan_mean_between	manhattan_mean_within	manhattan_delta	manhattan_ratio	manhattan_log2_ratio	test_status	is_exploratory	semi_specific_peptide_count	called_proteoform_count
+ccprofiler	proteoform	P001-pf1	P001	F-P001-pf1	2	ICP55_vs_WT	0.001	0.01	0.01	log2FC	1.5	1.5	NA	NA	NA	NA	NA	NA	ok	FALSE	1	2
+manhattan	proteoform	P001-pf1	P001		NA	ICP55_vs_WT	0.002	0.02	0.02	log2_distance_ratio	1.2	NA	-1.1	0.8	0.2	0.6	4	2	ok	TRUE	1	2
+manhattan	peptide	PEPTIDE-pS	P001		NA	ICP55_vs_WT	0.003	0.03	0.03	log2_distance_ratio	1.4	NA	1.2	0.9	0.2	0.7	4.5	2.17	ok	TRUE	1	2

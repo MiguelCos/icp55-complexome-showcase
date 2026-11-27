@@ -1,0 +1,51 @@
+[
+  {
+    "workflow": "full-search.workflow",
+    "log_name": "log_2026-02-27_06-19-53.txt",
+    "original_log_sha256": "e1abbb46a07e9983cc6e907ef13d78fa5040d974c7fdfd4e2d898a7ffe78b5d9",
+    "total_minutes": 448.7,
+    "completed_tasks": [
+      "CheckCentroid: 0.00 minutes",
+      "WorkspaceCleanInit: 0.01 minutes",
+      "MSFragger: 314.47 minutes",
+      "MSFragger move pepxml: 0.59 minutes",
+      "MSFragger move pin: 0.59 minutes",
+      "MSBooster: 30.55 minutes",
+      "Percolator: 22.63 minutes",
+      "Percolator: Convert to pepxml: 6.04 minutes",
+      "Percolator delete temp: 1.18 minutes",
+      "ProteinProphet: 3.78 minutes",
+      "PhilosopherDbAnnotate: 0.01 minutes",
+      "PhilosopherFilter: 11.22 minutes",
+      "PhilosopherReport: 1.62 minutes",
+      "WorkspaceClean: 0.02 minutes",
+      "IonQuant: 54.08 minutes",
+      "Finalizer Task: 1.94 minutes"
+    ],
+    "portable_fields": [
+      "database.db-path",
+      "fragpipe-config.bin-diann",
+      "fragpipe-config.bin-python",
+      "fragpipe-config.tools-folder",
+      "workdir"
+    ]
+  },
+  {
+    "workflow": "requantify.workflow",
+    "log_name": "log_2026-02-27_13-19-12.txt",
+    "original_log_sha256": "754d9fd023a5db00768d3fa997b1d32a9103ee0506a32b4a454dfe88854ad99f",
+    "total_minutes": 55.3,
+    "completed_tasks": [
+      "CheckCentroid: 0.00 minutes",
+      "IonQuant: 55.34 minutes",
+      "Finalizer Task: 0.01 minutes"
+    ],
+    "portable_fields": [
+      "database.db-path",
+      "fragpipe-config.bin-diann",
+      "fragpipe-config.bin-python",
+      "fragpipe-config.tools-folder",
+      "workdir"
+    ]
+  }
+]

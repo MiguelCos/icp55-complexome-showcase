@@ -1,0 +1,448 @@
+{
+  "document_schema": "pipeline-manager-handoff-v0.1",
+  "contract_id": "proteoform-aware-complexome-pipeline-manager-handoff",
+  "contract_version": "v0.1",
+  "status": "authoritative",
+  "authoritative_document": "../PIPELINE_MANAGER_HANDOFF_V0_1.md",
+  "analysis_focus_contract_version": "complexome-analysis-focus-v0.2",
+  "viewer_contract_version": "complexome-viewer-v1",
+  "entry_point": {
+    "runtime": "Rscript",
+    "script": "main/run_standardized_pipeline.R",
+    "arguments": {
+      "config": "--config",
+      "stages": "--stages",
+      "force": "--force",
+      "write_report": "--write-report",
+      "list_stages": "--list-stages"
+    }
+  },
+  "mandatory_inputs": [
+    {
+      "key": "search_output",
+      "formats": [
+        "diann_report_parquet",
+        "diann_report_tsv",
+        "fragpipe_psm",
+        "existing_pcp"
+      ],
+      "required": true
+    },
+    {
+      "key": "fraction_annotation",
+      "format": "tsv",
+      "required": true,
+      "required_columns": [
+        "filename",
+        "fraction_number",
+        "condition",
+        "replicate"
+      ],
+      "unique_key": [
+        "condition",
+        "replicate",
+        "fraction_number"
+      ]
+    },
+    {
+      "key": "fasta_file",
+      "format": "fasta",
+      "required": true
+    },
+    {
+      "key": "protein_annotation",
+      "format": "tsv",
+      "required": true,
+      "required_any_column": [
+        "Entry",
+        "entry",
+        "Accession",
+        "accession"
+      ]
+    }
+  ],
+  "optional_inputs": [
+    {
+      "key": "calibration_table",
+      "format": "tsv",
+      "required_columns": [
+        "std_elu_fractions",
+        "std_weights_kDa"
+      ],
+      "minimum_valid_rows": 2
+    },
+    {
+      "key": "manual_fraction_exclusions",
+      "format": "yaml-list",
+      "apply_only_in_pass": "calibrated_final",
+      "reason_recommended": true
+    }
+  ],
+  "existing_pcp_contract": {
+    "format": "tsv",
+    "required_columns": [
+      "protein_id",
+      "peptide_id",
+      "filename",
+      "intensity"
+    ],
+    "recommended_columns": [
+      "peptide_sequence",
+      "q_value"
+    ],
+    "collapse_key": [
+      "filename",
+      "protein_id",
+      "peptide_id"
+    ],
+    "duplicate_intensity_aggregation": "sum",
+    "duplicate_q_value_aggregation": "minimum"
+  },
+  "decision_rules": {
+    "minimum_input_gate": "all mandatory_inputs exist",
+    "pass": {
+      "if_calibration_table_exists": "calibrated_final",
+      "otherwise": "uncalibrated_first_pass"
+    },
+    "analysis_focus": {
+      "quantitative_if": {
+        "minimum_conditions": 2,
+        "minimum_distinct_biological_replicates_per_condition": 2
+      },
+      "otherwise": "network"
+    },
+    "network_profile_scope": {
+      "multiple_conditions": "condition_mean_profiles",
+      "one_condition": "experiment_mean_profile"
+    },
+    "network_viewer": {
+      "empirical_network_required": true,
+      "multi_condition_peptide_map_required": true,
+      "peptide_map_union": "exact_records_with_source_conditions",
+      "differential_results_implied": false
+    },
+    "viewer_default": {
+      "uncalibrated_first_pass": "minimal",
+      "network": "minimal",
+      "quantitative": "quant"
+    }
+  },
+  "stage_order": [
+    "contracts",
+    "analysis_decision",
+    "annotation_qc",
+    "prepare_data",
+    "apply_fraction_exclusions",
+    "cross_run_normalization",
+    "trace_processing",
+    "proteoform_calling",
+    "differential_abundance",
+    "interaction_scoring",
+    "terminal_exports",
+    "data_viewer"
+  ],
+  "stages": [
+    {
+      "id": "contracts",
+      "required": true,
+      "runtime_class": "portable",
+      "primary_code": [
+        "main/support_scripts/analysis_focus_integration.R",
+        "main/support_scripts/pipeline_stages.R"
+      ],
+      "portable_outputs": [
+        "reports/contracts_path_status.tsv"
+      ]
+    },
+    {
+      "id": "analysis_decision",
+      "required": true,
+      "runtime_class": "portable",
+      "primary_code": [
+        "main/support_scripts/analysis_focus.R",
+        "main/support_scripts/analysis_focus_integration.R"
+      ],
+      "portable_outputs": [
+        "reports/analysis_focus_contract.json",
+        "reports/analysis_focus_inputs.tsv",
+        "reports/analysis_focus_design.tsv",
+        "reports/analysis_focus_expected_outputs.tsv"
+      ]
+    },
+    {
+      "id": "annotation_qc",
+      "required": true,
+      "runtime_class": "portable",
+      "primary_code": [
+        "main/support_scripts/preparation_qc.R",
+        "main/support_scripts/pipeline_stages.R"
+      ],
+      "portable_outputs": [
+        "reports/annotation_qc_issues.tsv",
+        "reports/annotation_qc_summary.tsv",
+        "reports/annotation_prepared_coverage.tsv"
+      ]
+    },
+    {
+      "id": "prepare_data",
+      "required": true,
+      "runtime_class": "hybrid",
+      "r_required_for": [
+        "TermineR annotation"
+      ],
+      "primary_code": [
+        "main/support_scripts/search_to_pcp.R",
+        "main/support_scripts/terminer_annotation.R",
+        "main/support_scripts/ptm_annotation.R",
+        "main/support_scripts/pipeline_stages.R"
+      ],
+      "portable_outputs": [
+        "prepared_inputs/fraction_annotation_standardized.tsv",
+        "prepared_inputs/standardized_search_table.tsv.gz",
+        "prepared_inputs/pcp_data_for_ccprofiler.tsv",
+        "prepared_inputs/trace_annotation_enriched.tsv",
+        "prepared_inputs/prepared_input_long.tsv.gz",
+        "prepared_inputs/sample_inventory.tsv",
+        "prepared_inputs/identified_ptms.tsv"
+      ]
+    },
+    {
+      "id": "apply_fraction_exclusions",
+      "required": false,
+      "run_when": "calibrated_final and reviewed exclusions exist",
+      "runtime_class": "portable",
+      "primary_code": [
+        "main/support_scripts/fraction_exclusion.R",
+        "main/support_scripts/pipeline_stages.R"
+      ],
+      "portable_outputs": [
+        "prepared_inputs/fraction_annotation_before_exclusion.tsv",
+        "prepared_inputs/fraction_annotation_standardized.tsv",
+        "prepared_inputs/fraction_exclusion_report.tsv",
+        "prepared_inputs/prepared_input_long_post_exclusion.tsv.gz",
+        "reports/fraction_exclusion_summary.tsv"
+      ]
+    },
+    {
+      "id": "cross_run_normalization",
+      "required": false,
+      "runtime_class": "portable",
+      "primary_code": [
+        "main/support_scripts/pipeline_stages.R"
+      ],
+      "portable_outputs": [
+        "normalized/diann_normalized_input_long_loess.tsv.gz",
+        "normalized/loess_normalization_qc_summary.tsv",
+        "normalized/loess_normalization_profile_map.tsv"
+      ]
+    },
+    {
+      "id": "trace_processing",
+      "required": true,
+      "runtime_class": "hybrid",
+      "primary_code": [
+        "main/support_scripts/calibration_first_pass.R",
+        "main/support_scripts/pipeline_stages.R"
+      ],
+      "first_pass_behavior": "portable protein aggregation and viewer exports",
+      "final_pass_behavior": "CCprofiler calibrated traces in R"
+    },
+    {
+      "id": "proteoform_calling",
+      "required": false,
+      "run_when": "calibrated_final",
+      "runtime_class": "R-required",
+      "primary_code": [
+        "main/support_scripts/proteoform_strict_filtering.R",
+        "main/support_scripts/condition_feature_calling.R",
+        "main/support_scripts/pipeline_stages.R"
+      ]
+    },
+    {
+      "id": "differential_abundance",
+      "required": false,
+      "run_when": "calibrated_final and analysis focus is quantitative",
+      "runtime_class": "hybrid",
+      "r_required_for": [
+        "CCprofiler differential abundance"
+      ],
+      "portable_component": [
+        "Manhattan differential analysis"
+      ],
+      "primary_code": [
+        "main/support_scripts/differential_abundance.R",
+        "main/support_scripts/manhattan_differential.R"
+      ],
+      "portable_outputs": [
+        "differential_abundance/differential_results_long.tsv",
+        "differential_abundance/manhattan_differential_summary.tsv",
+        "differential_abundance/manhattan_pairwise_distances.tsv.gz",
+        "reports/differential_abundance_summary.tsv"
+      ]
+    },
+    {
+      "id": "interaction_scoring",
+      "required": false,
+      "run_when": "calibrated_final",
+      "runtime_class": "hybrid",
+      "primary_code": [
+        "main/support_scripts/condition_feature_calling.R",
+        "main/support_scripts/interaction_feature_scoring.R"
+      ],
+      "portable_outputs": [
+        "interaction_scoring/interaction_feature_table.tsv",
+        "interaction_scoring/interaction_feature_network_nodes.tsv",
+        "interaction_scoring/interaction_feature_network_edges.tsv",
+        "interaction_scoring/interaction_candidate_complexes.tsv",
+        "interaction_scoring/interaction_scoring_summary.tsv"
+      ]
+    },
+    {
+      "id": "terminal_exports",
+      "required": true,
+      "runtime_class": "hybrid",
+      "primary_code": [
+        "main/support_scripts/output_contracts.R",
+        "main/support_scripts/calibration_first_pass.R",
+        "main/support_scripts/pipeline_stages.R"
+      ],
+      "discovery_file": "reports/terminal_exports_summary.tsv"
+    },
+    {
+      "id": "data_viewer",
+      "required": true,
+      "runtime_class": "portable-static",
+      "primary_code": [
+        "main/support_scripts/data_viewer.R",
+        "data_viewer/shared",
+        "data_viewer/minimal_viewer",
+        "data_viewer/quant_viewer"
+      ],
+      "portable_outputs": [
+        "data_viewer/viewer_manifest.json",
+        "data_viewer/viewer_bundle.schema.json",
+        "data_viewer/index.html"
+      ]
+    }
+  ],
+  "semantic_output_profiles": {
+    "common": [
+      "analysis_focus_contract",
+      "wide_profile_matrix",
+      "viewer_metadata",
+      "fraction_axis",
+      "fraction_peptide_evidence",
+      "data_viewer_manifest",
+      "data_viewer_bundle"
+    ],
+    "network_final": [
+      "interaction_feature_network_nodes",
+      "interaction_feature_network_edges",
+      "interaction_candidate_complexes",
+      "interaction_scoring_summary"
+    ],
+    "quantitative_final": [
+      "interaction_feature_network_nodes",
+      "interaction_feature_network_edges",
+      "interaction_candidate_complexes",
+      "interaction_scoring_summary",
+      "differential_results_long",
+      "differential_abundance_summary",
+      "manhattan_differential_summary",
+      "manhattan_pairwise_distances"
+    ]
+  },
+  "first_pass_contract": {
+    "wide_profile_columns": [
+      "entity_id",
+      "entity_type",
+      "protein_id",
+      "<sample|fraction columns>"
+    ],
+    "fraction_axis_columns": [
+      "profile_column",
+      "sample",
+      "condition",
+      "replicate",
+      "fraction_order",
+      "original_fraction"
+    ],
+    "peptide_evidence_columns": [
+      "profile_id",
+      "profile_column",
+      "peptide_id",
+      "modified_sequence",
+      "peptide_sequence",
+      "intensity"
+    ],
+    "peptide_evidence_unique_key": [
+      "profile_id",
+      "profile_column",
+      "peptide_id"
+    ]
+  },
+  "viewer": {
+    "allowed_public_modes": [
+      "minimal",
+      "quant"
+    ],
+    "forbidden_public_modes": [
+      "extended"
+    ],
+    "required_directories": [
+      "shared",
+      "minimal_viewer",
+      "quant_viewer",
+      "browser",
+      "canonical"
+    ],
+    "forbidden_directories": [
+      "extended_viewer"
+    ],
+    "manifest": "data_viewer/viewer_manifest.json",
+    "schema": "data_viewer/viewer_bundle.schema.json",
+    "serve_protocols": [
+      "http",
+      "https"
+    ],
+    "unsupported_protocols": [
+      "file"
+    ],
+    "sharding": {
+      "algorithm": "utf8-sum-v1",
+      "default_bucket_count": 256,
+      "default_max_uncompressed_bytes": 10000000
+    }
+  },
+  "benchmark": {
+    "config": "tests/fixtures/v0_1_contract_benchmark/benchmark_config_verified.yaml",
+    "acceptance": "tests/fixtures/v0_1_contract_benchmark/release_v0_1/acceptance.json",
+    "test": "tests/smoke_test_v01_contract_benchmark_verified.R",
+    "assertions": {
+      "input_rows": 64,
+      "fraction_annotation_rows": 16,
+      "n_conditions": 2,
+      "n_replicates_per_condition": 2,
+      "fractions_per_sample": 4,
+      "n_proteins": 2,
+      "n_peptides": 4,
+      "prepared_pcp_rows": 64,
+      "total_intensity": 2406.5,
+      "viewer_profile_rows": 2,
+      "viewer_profile_columns": 16,
+      "fraction_peptide_evidence_rows": 64
+    }
+  },
+  "decision_fixtures": [
+    {
+      "path": "tests/fixtures/analysis_focus/quantitative_2x2",
+      "expected_focus": "quantitative"
+    },
+    {
+      "path": "tests/fixtures/analysis_focus/network_2x1",
+      "expected_focus": "network"
+    }
+  ],
+  "public_rds_contract": false,
+  "concise_config_may_list_intermediate_rds_files": false
+}

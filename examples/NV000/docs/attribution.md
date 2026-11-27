@@ -1,0 +1,10 @@
+# Data, references and reuse
+
+| Material | Source and terms |
+|---|---|
+| RAW acquisitions and original study | Kücükköse et al., *A single-amino-acid cleavage controls global mitochondrial complex integrity*, Nature Structural & Molecular Biology (2026). PRIDE lists PXD068519 as Creative Commons Public Domain (CC0). The paper and its figures have their own terms. [Article](https://doi.org/10.1038/s41594-026-01876-7) · [Dataset](https://www.ebi.ac.uk/pride/archive/projects/PXD068519) |
+| Mitochondrial inclusion set | The original authors’ finalized 947-gene matrix was mapped to UniProt accessions. [Source analysis](https://github.com/Marcin-Luzarowski/CF-MS-ICP55) · [Mapping provenance](../config/inclusion-provenance.yaml) |
+| Human sequence and protein annotation snapshots | UniProt Consortium, human reference proteome UP000005640. The pipeline uses the archived March 2025 target sequences and August 2025 annotation. The search database uses adapted headers and generated decoys. UniProt applies CC BY 4.0 to copyrightable parts of its databases. [UniProt license](https://rest.uniprot.org/help/license) · [Proteome](https://www.uniprot.org/proteomes/UP000005640) |
+| Contaminant sequences | The reconstruction retrieves the April 2019 cRAP file from the Cambridge Centre for Proteomics camprotR repository. The mapping supplied here restores historical search headers. [Pinned sequences](https://github.com/CambridgeCentreForProteomics/camprotR/blob/197a44685aba5e490cab3877f4ac7ec3ef3e989a/inst/extdata/cRAP_20190401.fasta.gz) |
+| Computed data and showcase panels | The included quantification checkpoint, four regenerated scientific plots, panel readouts and analysis receipts document the Cosenza-Contreras reanalysis of PXD068519. Cite both the dataset and this software. The original study retains its published figures. |
+| Software | First-party code uses AGPL-3.0-or-later. The search engines and upstream R packages retain their own terms. [First-party license](../../../LICENSE.md) · [Upstream notices](../../../THIRD_PARTY_NOTICES.md) |

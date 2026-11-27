@@ -1,0 +1,42 @@
+{
+  "framework_version": "0.1.0",
+  "checked_utc": "2026-11-27T10:37:44.707590+00:00",
+  "scope": "Local structure, references, included bytes and documented evidence only",
+  "structural_pass": true,
+  "documentation_complete": false,
+  "counts": {
+    "pass": 751,
+    "pending": 1075,
+    "not_applicable": 0,
+    "fail": 0
+  },
+  "scientific_execution_performed": false,
+  "validator_files_sha256": {
+    "schemas/package-model-v0.1.json": "aeb89a0fd45e4ba15941a4c9706a9f2ad985184c53997684a91364a2d43b1cca",
+    "schemas/modalities-v0.1.json": "d802fa96f0b08bdca556f83878d24e7c36238ae8833a7ccc1944b6a3cb1af147",
+    "schemas/miape-reporting-v0.1.json": "b99db6a753119114fbf973c765ea43d2e56fa487f0fd1e194c93eed717c09447",
+    "schemas/reanalysis-v0.1.json": "19bea2f62771bfb0087a2735a5bc4bdec490e228dc9bdc0e4ad512564a48d243",
+    "scripts/package_io.py": "3757a8c16a894da7a7330b94b1f4b6cf3cf5685b41b5ea41de6068714e1e327f",
+    "scripts/validate_package.py": "dc490063dceb6c14f51426382c305cbf9fbab32466d4367a3547e643b9d0e772",
+    "scripts/lineage.py": "a397ab324c6a4a603c0e8fff4aeef5686e57818d7a1c4879ad78e4b55dc0e991",
+    "scripts/reporting.py": "9ca5969e8da7fa0c63311d468b5e5f82eeeefca6013270990f2a08ed6bc2f94b",
+    "scripts/reanalysis.py": "62c3df14845ebfc6acb64d298917cc8f20c94ee493f5b4ea51f0ca18510e3ab9",
+    "scripts/download_data.py": "dc261defce700e6989689836d6321bcb435f1b4e61503b8ea171b0bb878b99cd"
+  },
+  "pending_by_check": {
+    "external.reference": 174,
+    "object.location": 177,
+    "execution.documentation": 3,
+    "trace.execution": 5,
+    "trace.file_identity": 351,
+    "reuse.download_plan": 174,
+    "reuse.download_date": 174,
+    "standard.pin": 4,
+    "reporting.answer": 9,
+    "evidence.download_identity_and_receipt": 1,
+    "endpoint.data_download": 1,
+    "endpoint.native_processing": 1,
+    "endpoint.raw_search": 1
+  },
+  "interpretation": "Most pending checks concern the external RAW files, source checksums and historical download timestamps. Independent curator sign-off remains open."
+}

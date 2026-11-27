@@ -1,0 +1,24 @@
+Package: complexProteoformTerminomics
+Title: complexProteoformTerminomics: Executable Integrative Complexome Pipeline
+Version: 0.1.0
+Authors@R: person("Miguel", "Cosenza", email = "migueljcc5@gmail.com", role = c("aut", "cre"))
+Description: Provides the stable execution, validation, provenance, and
+    artifact interfaces for the complexProteoformTerminomics integrative complexome pipeline.
+    Scientific stages are executed through the versioned pipeline runtime so
+    projects can use the same contract from R, a command line, or a container.
+License: AGPL (>= 3)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Depends:
+    R (>= 4.4.0)
+Imports:
+    digest (>= 0.6.35),
+    jsonlite (>= 1.8.8),
+    yaml (>= 2.3.9)
+Remotes:
+    CCprofiler/CCprofiler@31a304359f425f0d947827cea2a510ead7e18150,
+    MiguelCos/TermineR@ab2f5724137491d9af605678d4c3b94940b783a9
+SystemRequirements: Docker (recommended production runtime)
+Author: Miguel Cosenza [aut, cre]
+Maintainer: Miguel Cosenza <migueljcc5@gmail.com>

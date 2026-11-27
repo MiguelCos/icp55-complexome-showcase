@@ -1,0 +1,8 @@
+---
+title: "Proteolysis and proteoform-aware complexome profiling pipeline - ICP55 KO complexome showcase"
+format: html
+---
+
+Four paired WT and ICP55-knockout lanes resolve the longer and mature N termini of HSPD1, UQCRC1, NDUFAF7 and MTERF4 across native gel fractions. The [study guide](../../README.md) identifies the sequence of each form, the detectable lanes and the independent protein profile. The [raw search protocol](../../docs/fragpipe.md) documents the conversion from DDA acquisitions to channel-resolved peptide abundance.
+
+The plot calculation reads lane-level intensities, smooths each native lane and computes a condition mean from available lanes at each fraction. The [figure map](figure_map.tsv) binds each panel to its inputs and calculation. The [verification record](verification.md) describes the measured scope of the reproduction.

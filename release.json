@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-11-27",
+  "project": "Proteolysis and proteoform-aware complexome profiling pipeline - ICP55 KO complexome showcase",
+  "source_branch": "codex/cleavage-viewer-integration",
+  "source_commit": "81a9e7550dcad616edfd783f3bf8783deca69871",
+  "development_main": "ace5351fda34c16c4af83d90516b9dee3c7abed9",
+  "viewer_build": "cv-20261126.2",
+  "runtime_product_version": "0.1.0",
+  "view_contract": "complexome-viewer-v1",
+  "run_mode": "native R",
+  "source_lockfile_sha256": "99c0d664a3db06553f7d95c926ec5e4f3a3adaa36cf83f0025c252c72f1aee9d",
+  "historical_r5_runtime_archive_sha256": "16ab0e19c07818f1f36b1b7e47e3497d19e710b8bccb7d697d2da811d6082660",
+  "notes": "Runtime and viewer source imported from the recorded commit. Public documentation, the NV000 example and the native CLI wrapper are additions for this repository.",
+  "packaging_changes": {
+    "smoke_test_data_viewer.R": "Two UTF-8 reads and two expected UI labels in the R smoke test.",
+    "Rbuildignore and gitignore": "Exclude generated run directories from package and Git. Preserve original study input bytes and track compressed checkpoints.",
+    "license notices": "Preserve scope and record actual upstream licensing metadata.",
+    "new material": "Public guides, native runner wrapper, source inventory, NV000 publication package and focused replay scripts.",
+    "showcase": "Public viewer projection, optional network controls, citation and four profile panels.",
+    "historical_dataset_test": "The upstream NV000 benchmark that exports experimental network results is omitted from this public distribution. Its frozen molecular source audit is listed in the study guide."
+  },
+  "public_viewer": {
+    "parent_run": "nv000_cv06_20261126",
+    "parent_viewer_build": "cv-20261126.2",
+    "build": "cv-20261126.2-icp55.1",
+    "url": "https://miguelcos.github.io/icp55-complexome-showcase/",
+    "proteins": 904,
+    "conventional_network": true,
+    "cleavage_network": false,
+    "source_manifest_sha256": "399b70b53b0a12eb632154d1824213493dc1d93efbe4c1d9bd115829335d2aa8",
+    "pages_commit": "a1cce15732b9de3277268007e766fbba45dc14d4",
+    "public_manifest_sha256": "5d3ddc09b0083dc283c87d5e5344fd462da29dd2824ed456046dd14907a45e2a"
+  },
+  "source_inventory": "dependencies/imported-source.tsv records upstream blob IDs before the listed distribution edits."
+}

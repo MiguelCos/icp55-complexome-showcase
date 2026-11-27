@@ -1,0 +1,20 @@
+{
+  "comparison": "Fresh R5v1 reconstruction with the archived R5 exporter and frozen conventional outputs. No scientific stages executed.",
+  "manifest_created": true,
+  "files": {
+    "canonical": {
+      "historical_files": 13,
+      "rebuilt_files": 13,
+      "missing": [],
+      "added": [],
+      "different_bytes": []
+    },
+    "browser": {
+      "historical_files": 1175,
+      "rebuilt_files": 1175,
+      "missing": [],
+      "added": [],
+      "different_bytes": []
+    }
+  }
+}

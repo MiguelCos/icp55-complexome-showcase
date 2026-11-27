@@ -1,0 +1,5 @@
+feature_entity_id	condition_node_id	condition	feature_row_id	entity_level	entity_id	entity_profile_id	feature_resolution_class	feature_detection_class	protein_id	gene_name	apex	apex_mw	left_pp	right_pp	qvalue	coelution_score	proteoform_ids
+F-P001-1	WT||F-P001-1	WT	1	proteoform	P001-pf1	P001-pf1	proteoform_specific	called	P001	KIN1	2	220	1	3	0.005	0.92	P001-pf1
+F-P002-1	WT||F-P002-1	WT	2	protein	P002	P002	protein	called	P002	COMP2	3	180	2	4	0.010	0.81	
+F-P001-1	ICP55||F-P001-1	ICP55	3	proteoform	P001-pf1	P001-pf1	proteoform_specific	called	P001	KIN1	2	220	1	3	0.006	0.90	P001-pf1
+F-P002-1	ICP55||F-P002-1	ICP55	4	protein	P002	P002	protein	called	P002	COMP2	3	180	2	4	0.011	0.80	

@@ -1,0 +1,10 @@
+execution_id	experiment_id	execution_type	software_ids	workflow_object_id	settings_object_ids	fasta_object_ids	library_object_ids	code_object_ids	command	environment_object_id	verification_status	receipt_object_id
+retrieve	NV000	download	python					raw-code	python scripts/raw_files.py --raw-dir work/raw --download		historical	
+search	NV000	search	fragpipe;msfragger;ionquant	quant-settings	search-settings;db-hash	search-fasta			Full search followed by IonQuant continuation with the same manifest and workdir	search-protocol	historical	search-history
+build-fasta	NV000	processing	python		db-hash;contam-headers			fasta-code	python scripts/search_fasta.py work/search.fasta		newly_performed	
+psm-conversion	NV000	processing	r					psm-code	Rscript scripts/psm_to_pcp.R psm.tsv data/NV000/sample_info.tsv quant_long.tsv	runtime-report	historical	silac-test
+r5	NV000	analysis	r;ccprofiler;terminer		r5-settings			runtime-source	Archived R5 native science through terminal_exports	runtime-report	historical	runtime-report
+select-forms	NV000	processing	python		showcase-settings			extract-code	Select the four showcase pairs in terminal tables and normalized source intensities		historical	verification
+cv02	NV000	analysis	r						Native cleavage stage using the frozen off and report-only arms, commit 3d60bef	runtime-report	historical	cv02-audit
+calculate	NV000	analysis	r		showcase-settings			showcase-code	Rscript --vanilla examples/NV000/scripts/showcase.R reproduction/showcase	runtime-report	newly_performed	verification
+draw	NV000	figure	r		showcase-settings			showcase-code	Rscript --vanilla examples/NV000/scripts/showcase.R reproduction/showcase	runtime-report	newly_performed	verification

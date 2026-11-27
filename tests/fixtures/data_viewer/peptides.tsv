@@ -1,0 +1,3 @@
+protein_id	peptide_id	modified_sequence	peptide_sequence	proteoform_id	gene_name	protein_name	start	end	protein_length	cleavage_specificity_class	is_semi_specific	semi_specific_side	terminer_feature_type	identified_ptm_summary	identified_ptm_class	reference_uniprot_modification_sites	reference_uniprot_modification_classes
+P001	PEPTIDE-pS	PEP[Phospho (STY)]TIDE	PEPTIDE	P001-pf1	KIN1	Example kinase	100	106	5600	semi-specific	TRUE	N	neo-N terminus	Phospho S103	phosphorylation	Phosphoserine S103; Phosphothreonine T4500	phosphorylation
+P001	PEPTIDE-2	SECONDPEP	SECONDPEP	P001-pf2	KIN1	Example kinase	4300	4308	5600	specific	FALSE					Phosphoserine S103; Phosphothreonine T4500	phosphorylation

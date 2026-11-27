@@ -1,0 +1,7 @@
+method	entity_level	contrast	baseline_rows	arm_rows	shared_ids	equivalent_results	baseline_finite_p	arm_finite_p	baseline_adjusted_lt_05	arm_adjusted_lt_05	old_only_adjusted_lt_05	new_only_adjusted_lt_05
+ccprofiler	peptide	ICP55.vs.WT	24828	24601	22697	0	24828	24601	36	29	11	4
+ccprofiler	protein	ICP55.vs.WT	1473	1483	1343	2	1473	1483	13	15	1	3
+ccprofiler	proteoform	ICP55.vs.WT	2353	2353	2130	9	2353	2353	31	31	3	3
+manhattan	peptide	ICP55.vs.WT	21525	21544	21525	19085	21525	21544	924	925	0	1
+manhattan	protein	ICP55.vs.WT	904	904	904	465	904	904	54	54	0	0
+manhattan	proteoform	ICP55.vs.WT	1320	1322	1320	396	1320	1322	151	151	0	0

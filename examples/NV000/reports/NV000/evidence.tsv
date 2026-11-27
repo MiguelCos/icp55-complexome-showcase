@@ -1,0 +1,13 @@
+check_id	status	evidence_object_ids	reason	recorded_on
+source_dataset_and_citation	pass	archive-study;selected-files;search-protocol	Recorded project evidence for source dataset and citation.	2026-11-27
+exact_file_selection	pass	archive-study;selected-files;search-protocol	Recorded project evidence for exact file selection.	2026-11-27
+download_identity_and_receipt	pending	selected-files;raw-code	Public metadata lacks per-file content digests; historical retrieval times are unavailable.	2026-11-27
+source_metadata_and_limits	pass	archive-study;selected-files;search-protocol	Recorded project evidence for source metadata and limits.	2026-11-27
+analysis_code_environment_and_outputs	pass	verification;showcase-settings;showcase-caption	Recorded project evidence for analysis code environment and outputs.	2026-11-27
+figure_result_lineage	pass	verification;showcase-settings;showcase-caption	Recorded project evidence for figure result lineage.	2026-11-27
+lane_extract_fraction_order	pass	pair-design;fractions	Recorded project evidence for lane extract fraction order.	2026-11-27
+missing_fractions_and_abundance	pass	pair-design;fractions	Recorded project evidence for missing fractions and abundance.	2026-11-27
+processing_and_mw_calibration	pass	verification;showcase-settings;showcase-caption	Recorded project evidence for processing and mw calibration.	2026-11-27
+native_peptide_trace_lineage	pass	verification;showcase-settings;showcase-caption	Recorded project evidence for native peptide trace lineage.	2026-11-27
+feature_network_evidence_and_limits	pass	cv02-audit;verification	Recorded project evidence for feature network evidence and limits.	2026-11-27
+viewer_state	pass	verification;showcase-settings;showcase-caption	Recorded project evidence for viewer state.	2026-11-27

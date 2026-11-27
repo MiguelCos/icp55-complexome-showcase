@@ -1,0 +1,16 @@
+{
+  "benchmark_version": "v0.1",
+  "input_rows": 64,
+  "fraction_annotation_rows": 16,
+  "n_conditions": 2,
+  "n_replicates_per_condition": 2,
+  "fractions_per_sample": 4,
+  "n_proteins": 2,
+  "n_peptides": 4,
+  "prepared_pcp_rows": 64,
+  "total_intensity": 2406.5,
+  "viewer_profile_rows": 2,
+  "viewer_profile_columns": 16,
+  "fraction_peptide_evidence_rows": 64,
+  "required_metadata_fields": ["MAINTITLE", "SPECIES", "VERSION", "COMMENTS"]
+}

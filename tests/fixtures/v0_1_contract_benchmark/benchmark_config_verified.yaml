@@ -1,0 +1,5 @@
+extends: benchmark_config.yaml
+
+data_viewer:
+  input:
+    fraction_peptide_evidence_tsv: release_v0_1/fraction_peptide_evidence.tsv

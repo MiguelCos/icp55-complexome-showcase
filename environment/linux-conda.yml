@@ -1,0 +1,33 @@
+name: complexome-v0.1
+channels:
+  - conda-forge
+dependencies:
+  # The R/Bioconductor package set is restored from the repository lockfile.
+  - r-base=4.4.3
+  - r-renv=1.1.5
+  - r-remotes
+  - r-biocmanager
+  - r-jsonlite
+  # Build and runtime libraries required when renv builds R packages from source.
+  - git
+  - make
+  - compilers
+  - cmake
+  - pkg-config
+  - curl
+  - libcurl
+  - openssl
+  - libxml2
+  - libgit2
+  - gmp=6.3.0
+  - mpfr=4.2.1
+  - fontconfig
+  - freetype
+  - fribidi
+  - harfbuzz
+  - libjpeg-turbo
+  - libpng
+  - libtiff
+  - zlib
+  - bzip2
+  - xz

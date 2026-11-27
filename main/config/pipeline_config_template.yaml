@@ -1,0 +1,916 @@
+# Full reference defaults for the standardized complexome pipeline.
+# For new projects, start from `pipeline_config_minimal_template.yaml` and
+# keep this file as the complete option reference.
+
+version: "v1.0"
+root_dir: ".."
+
+analysis:
+  version: "v0.3_biology_main_template"
+  description: "Biology-first mainline defaults; exploratory orthology/ML modules are disabled by default."
+
+project:
+  id: standard_complexome_pipeline
+  name: Standardized Proteoform-Aware Complexome Pipeline
+  species: null
+  version: "v1.0"
+
+input:
+  mode: fragpipe_psm
+  files:
+    fragpipe_psm: data/input/psm.tsv
+    diann_report: data/input/report.parquet
+    existing_pcp: data/input/pcp_data_for_ccprofiler.tsv
+    fasta: data/reference/proteins.fasta
+
+paths:
+  input_dir: data/input
+  output_dir: data/output
+  reports_dir: reports
+  prepared_dir: data/output/prepared_inputs
+  fraction_annotation: data/annotation/fraction_annotation.tsv
+  trace_annotation: data/annotation/trace_annotation.tsv
+  protein_annotation: data/annotation/protein_annotation.tsv
+  calibration_table: data/annotation/calibration_table.tsv
+  fasta_file: data/reference/proteins.fasta
+  diann_report_parquet: data/input/report.parquet
+  diann_report_tsv: data/input/report.tsv
+  fragpipe_psm_tsv: null
+  existing_pcp: data/input/pcp_data_for_ccprofiler.tsv
+  reference_pcp: null
+
+runtime:
+  seed: 101
+  n_cores: 4
+  fail_fast: true
+  verbose: true
+
+cache:
+  enabled: true
+  dir: cache_rds
+  policy: strict
+  namespace: null
+  force: false
+  force_recompute: false
+  debug_manifest: true
+  include_session_info: false
+  hash_input_files: false
+  hash_source_files: true
+  strict_full_config_hash: false
+  max_hash_size_mb: 50
+
+artifacts:
+  # Intermediate RDS artifacts use internal default filenames. Define
+  # `artifacts.overrides` only for a custom or externally supplied artifact.
+  dir: rds
+
+conversion:
+  filename_suffix: "_converted"
+  intensity_column: Precursor.Quantity
+  q_value_column: Q.Value
+  q_value_max: 0.05
+  # Optional condition subset applied to the fraction annotation and pushed
+  # down into DIA-NN parquet reads before data are collected into memory.
+  include_conditions: null
+
+existing_pcp:
+  protein_id_column: protein_id
+  peptide_id_column: peptide_id
+  filename_column: filename
+  intensity_column: intensity
+  peptide_sequence_column: null
+
+protein_filtering:
+  list:
+    enabled: false
+    file: null
+    mode: exclude
+    protein_id_column: protein_id
+  tags:
+    enabled: true
+    match: prefix
+    case_sensitive: false
+    contaminant_tags: []
+    reverse_tags: ["REV_", "REVERSE_", "DECOY_"]
+
+semi_specific_annotation:
+  enabled: true
+  method: terminer
+  reinstall_terminer: false
+  install_source: "configured_by_user"
+  force_reannotation: false
+  allow_missing_terminer: false
+  fasta_required: true
+  enzyme: trypsin
+  sense: C
+  specificity: "K|R"
+  organism: null
+  pssm_prediction: false
+  pssm_protease_ids: null
+  pssm_top_n: 5
+  specificity_mode: semi_specific
+  retain_unannotated_peptides: true
+  use_targetp_annotations: true
+  include_signal_peptide: true
+  include_transit_peptide: true
+  include_propeptide: true
+  include_formylation_definitions: true
+  cache_namespace: null
+  terminer_install:
+    method: "none"
+    local_path: null
+    github_repo: null
+  output_columns:
+    include_coordinates: true
+    include_processing_features: true
+    include_warnings: true
+
+manual_fraction_filtering:
+  enabled: false
+  apply_manual_exclusions: true
+  apply_candidate_suggestions: false
+  exclusions: []
+  candidate_suggestions:
+    enabled: true
+    negative_shift_threshold: -1
+    absolute_shift_threshold: null
+    min_positive_features: 100
+  renumbering:
+    enabled: true
+    strategy: contiguous_within_run
+    preserve_raw_fraction_id: true
+    output_column: standardized_fraction_id
+    within_column: run_name
+
+fragpipe:
+  spectrum_column: Spectrum
+  protein_id_column: Protein ID
+  modified_peptide_column: Modified Peptide
+  sequence_column: Peptide
+  intensity_column: Intensity
+  q_value_column: Qvalue
+  probability_column: Probability
+  unique_column: Is Unique
+  contaminant_column: Is Contaminant
+  decoy_column: Is Decoy
+  use_unique_only: true
+  drop_contaminants: true
+  drop_decoys: true
+  q_value_max: 0.01
+  probability_min: 0.9
+  filename_extract_regex: '(?<=\)_)\S+?(?=_FPD)'
+  filename_suffix: ""
+
+conditions:
+  control: control
+  treatment: treatment
+
+# v0.1 execution router. In auto mode the fraction annotation determines
+# network versus quantitative focus, while calibration-table availability
+# determines first-pass versus calibrated final-pass processing.
+analysis_focus:
+  mode: auto
+  strict_minimum_inputs: true
+  required_inputs:
+    fasta_file: true
+    protein_annotation: true
+  calibration:
+    mode: auto
+  quantitative:
+    min_conditions: 2
+    min_replicates_per_condition: 2
+    enable_ccprofiler_differential: true
+    enable_manhattan: true
+  stage_routing:
+    enabled: true
+  write_contract: true
+
+steps:
+  run:
+    - contracts
+    - analysis_decision
+    - annotation_qc
+    - prepare_data
+    - apply_fraction_exclusions
+    - cross_run_normalization
+    - trace_processing
+    - proteoform_calling
+    - differential_abundance
+    - interaction_scoring
+    - terminal_exports
+    - data_viewer
+
+ptm_annotation:
+  enabled: true
+  source: search_output
+  fragpipe_source_column: assigned_modifications
+  diann_source_column: modified_sequence
+  unimod_mapping_source: obo_or_static
+  unimod_obo_file: null
+  require_unimod_obo: false
+  mass_tolerance_da: 0.01
+  retain_raw_modified_sequence: true
+  ignore_unimod_ids: []
+  localization_confidence_default: sequence_derived_ambiguous
+
+protein_feature_annotation:
+  enabled: false
+  source: "uniprotkb_tsv"
+  file: "main/data/uniprotkb_synechocystis_2026_06_01.tsv"
+  organism: "Synechocystis sp. PCC 6803"
+  required: false
+  overlap:
+    label_peptide_if_any_overlap: true
+    label_site_if_inside_peptide: true
+    include_distance_to_feature_boundary: true
+
+annotation_qc:
+  fail_on_error: true
+  report_coverage: true
+
+normalization:
+  enabled: true
+  method: loess_only
+  loess_span: 0.1
+  output_dir: data/output/normalized
+  normalized_long_table: diann_normalized_input_long_loess.tsv.gz
+  qc_summary_table: loess_normalization_qc_summary.tsv
+  profile_map_table: loess_normalization_profile_map.tsv
+  candidate_exclusion_table: loess_candidate_fraction_exclusions.tsv
+
+mw_calibration:
+  enabled: false
+  calibration_table: null
+  require_calibration_table: false
+  skip_mw_dependent_steps_without_calibration: true
+  profile_table: mw_calibration_protein_fraction_profiles.tsv.gz
+  min_fractions_for_final_processing: 7
+
+proteoform:
+  rep_pep_corr_cutoff: 0.0
+  cluster_method: average
+  cluster_n: 2
+  min_peptides_per_cluster: 2
+  score_threshold: 0.1
+  adj_pval_cutoff: 0.1
+
+# Declare PTMs of interest per dataset. Use [21] for phospho or [] for none.
+# Previously submitted recipes without this field retain legacy broad protection.
+ptm_policy:
+  biological_unimod_ids: []
+  pool_unimod_ids: [] # opt-in, e.g. [35] for Met oxidation
+
+representative_peptide_selection:
+  mode: biology_aware
+  topN: 1
+  protect_semi_specific_peptides: true
+  protect_modified_peptides: true
+  protect_identified_ptms: true
+  protect_processing_annotations: true
+
+proteoform_calling:
+  enabled: true # false selects the standard protein-only workflow
+  strict_mode: false
+  cluster:
+    clusterN: 2
+    min_peptides_per_cluster: 2
+    min_consecutive_stretch_length: 3
+  scoring:
+    min_proteoform_score: 0.60
+    min_peak_correlation: 0.70
+    max_peak_q_value: 0.05
+    require_unique_or_semi_specific_support: true
+    min_unique_peptides: 1
+    min_total_peptides: 2
+    low_peak_count_rescue:
+      enabled: false
+      max_features_per_protein: 2
+      min_peak_corr: 0.5
+      require_finite_coordinates: true
+      exclude_decoys: true
+    require_reproducible_peak: false
+    exclude_single_peptide_proteoforms_by_default: true
+    exclude_zero_variance_traces: true
+    exclude_non_finite_traces: true
+    exclude_decoys: true
+  output:
+    write_threshold_report: true
+    write_failed_proteoform_candidates: true
+
+feature_finding:
+  nups: 3
+  ndowns: 3
+  by_condition: {} # optional overrides for nups, ndowns and other finder parameters
+  corr_cutoff: 0.9
+  window_size: 7
+  parallelized: true
+  n_cores: 4
+  collapse_method: apex_only
+  perturb_cutoff: "5%"
+  rt_height: 1
+  smoothing_length: 7
+  useRandomDecoyModel: true
+  quantLevel: protein_id
+
+feature_resolution:
+  minProteoformIntensityRatio: 0.1
+  perturb_cutoff: "5%"
+
+feature_scoring:
+  FDR: 0.05
+  PDF: false
+  name: qvalueStats_proteoformFeaturesResolved
+
+protein_quantification:
+  topN: 4
+  keep_less: true
+  rm_decoys: true
+  quantLevel: proteoform_id
+  topN_selection_level: proteoform_id
+  verbose: true
+
+proteoform_evidence_qc:
+  # Experimental qualification after statistical/entity filtering. Original
+  # candidate IDs and all peptide traces are retained in evidence reports.
+  mode: "off" # off | report_only | enforce
+  min_measured_fractions: 3
+  max_imputed_signal_fraction: 0.5
+  min_distinct_sequences: 2
+  min_pairwise_correlation: 0.7
+  min_joint_measured_fractions: 3
+  min_terminal_sequences: 2
+  biological_unimod_ids: [21] # phosphorylation; excludes routine oxidation/alkylation
+  require_sequence_evidence: true
+
+proteoform_entity_filter:
+  enabled: true
+  min_relative_intensity_fraction: 0.05
+  min_total_intensity: null
+  min_peptides: 2
+  rescue_low_abundance_if_semi_specific: false
+  min_semi_specific_peptides_for_rescue: 2
+  rescue_low_abundance_if_phosphorylated: true
+  min_phosphopeptides_for_rescue: 1
+  collapse_strategy: collapse_protein_if_fewer_than_two_quantifiable
+  write_report: true
+
+orthology:
+  enabled: false
+  provider: OmaDB
+  install_missing_packages: false
+  allow_missing_orthology: false
+  cache:
+    enabled: true
+    force: false
+    strict: true
+  oma:
+    source_species_label: "Escherichia coli K-12"
+    source_genome_id: "ECOLI"
+    source_taxon_id: 511145
+    target_species_label: "Synechocystis sp. PCC 6803"
+    target_genome_id: "SYNY3"
+    target_taxon_id: 1148
+    rel_type: null
+    per_page: "all"
+    output_dir: data/annotation/orthology
+    output_file: oma_ecoli_to_synechocystis_pairwise_orthologs.tsv
+    output_file_1to1: oma_ecoli_to_synechocystis_pairwise_orthologs_1to1.tsv
+    manifest_file: oma_ecoli_to_synechocystis_manifest.yaml
+    local_cache_file: main/data/oma_ecoli_to_synechocystis_pairwise_orthologs.tsv
+
+known_complexes:
+  enabled: false
+  source: complex_portal
+  source_organism: ecoli
+  input_file: main/data/complex_portal_dbs/complex_portal_ecoli_2026-05-29-04-04.tsv
+  output_dir: data/output/known_complexes
+  use_name_alias_gene_tokens: true
+  mapping_files: []
+  min_mapped_subunits: 2
+  run_ccprofiler: false
+  traces_artifact: proteoform_traces
+  mapping:
+    mode: disabled
+    orthology_file: data/annotation/orthology/oma_ecoli_to_synechocystis_pairwise_orthologs.tsv
+    project_protein_source:
+      - prepared_data_bundle
+      - trace_annotation_enriched
+      - fasta
+      - protein_metadata
+    allowed_mapping_confidence:
+      - ortholog_one_to_one
+      - ortholog_one_to_many
+    include_many_to_many: false
+    include_heuristic_fallback: true
+    heuristic_fallback_requires_manual_review: true
+    min_mapped_members_per_complex: 2
+    collapse_target_isoforms: true
+    preserve_unmapped_members: true
+
+expected_complexes:
+  enabled: false
+  input_file: null
+  id_column: complex_id
+  name_column: complex_name
+  protein_id_column: protein_id
+  min_mapped_members: 2
+  labels:
+    label_as: orthology_transferred_complex_prior
+    evidence_strength: weak_prior
+    organism_transfer_note: "E. coli Complex Portal complex transferred to Synechocystis through OMA orthology; not experimentally validated in Synechocystis."
+  ccprofiler:
+    corr_cutoff: 0.80
+    window_size: 15
+    parallelized: false
+    n_cores: 1
+    collapse_method: apex_only
+    perturb_cutoff: "5%"
+    rt_height: 5
+    smoothing_length: 11
+    score: true
+    qvalue: true
+    best_features_only: false
+
+condition_feature_calling:
+  enabled: false
+  sample_column: Sample_name
+  condition_column: Condition
+  error_policy: stop
+  output_dir: data/output/condition_feature_calling
+
+# Optional parallel evidence from original peptide measurements and existing
+# condition-resolved conventional peaks. The proteoform caller stays independent.
+cleavage_migration:
+  enabled: false
+  paired_replicates: false
+  numerator: null
+  denominator: null
+  min_reference_sequences: 3
+  scientific_run: null
+  evidence_run: null
+  peaks: {}
+  network: {}
+  patterns: []
+  priority: {min_abs_log2: 1, min_concordant_pairs: 3}
+
+interaction_scoring:
+  enabled: true
+  entity_level: proteoform
+  feature_artifact: filtered_proteoform_features
+  traces_artifact: proteoform_traces
+  output_dir: data/output/interaction_scoring
+  proteoform_feature_handling:
+    shared_feature_policy: collapse_to_protein
+    allow_shared_feature_splitting: false
+    keep_shared_features_as_protein_evidence: true
+  network_proteoform_entity_filter:
+    enabled: true
+    temporary_downstream_override: true
+    minor_relative_intensity_fraction: 0.05
+    min_minor_semi_specific_peptides: 1
+    min_minor_phosphopeptides: 1
+    protect_phosphopeptide_supported_entities: true
+    collapse_protein_if_minor_without_support: true
+  low_peptide_profile_rescue:
+    enabled: true
+    entity_scope: protein
+    min_peptides: 1
+    max_peptides: 2
+    require_no_existing_feature: true
+    min_nonzero_fractions: 10
+    min_peakiness: 3
+    max_peak_width_slices: 36
+    min_local_signal_fraction: 0.25
+    boundary_height_fraction: 0.25
+    min_apex_height: 0
+    min_total_area: 0
+  peak_tolerance_slices: 2
+  correlation_window_slices: 12
+  mw_relative_tolerance_at_2sd: 0.5
+  stoich_log2_tolerance_at_2sd: 2
+  peak_shape_log2_tolerance_at_2sd: 2
+  global_profile_correlation:
+    enabled: true
+    smoothing_sigma: 1.25
+    min_correlation_hint: 0.65
+  min_interaction_score: 0
+  max_pairs: 1000000
+  exclude_same_protein: true
+  exclude_decoys: true
+  candidate_complex_grouping:
+    enabled: true
+    connected_components:
+      enabled: true
+      min_interaction_score: 0.85
+      peak_window_slices: 2
+      min_entities: 3
+      min_edges: 2
+    hub_neighborhoods:
+      enabled: true
+      min_interaction_score: 0.85
+      peak_window_slices: 2
+      min_entities: 3
+      min_edges: 2
+      min_neighbors: 2
+      max_neighborhoods: 500
+      collapse_duplicate_members: true
+    biological_qc:
+      enabled: true
+      go_semantic_similarity:
+        enabled: false
+        method: go_term_jaccard
+        threshold: 0.8
+        min_annotated_members: 2
+        annotation_file: null
+        id_column: null
+        gene_column: null
+        go_columns: null
+        use_go_ancestors_if_available: true
+        orgdb_package: null
+        keytype: GID
+        ontologies:
+          - BP
+          - MF
+        measure: Wang
+        combine: BMA
+        ontology_combine: max
+        fallback_to_go_term_jaccard: true
+        baseline_from_known_complexes:
+          enabled: false
+          reference_file: null
+          statistic: quantile
+          quantile: 0.25
+          min_pairwise_scores: 10
+      known_complex_overlap:
+        enabled: true
+        reference_file: null
+        min_reference_members: 2
+        min_jaccard_to_flag: 0.2
+        top_n_per_complex: 5
+    max_stoichiometry_integer: 12
+  weights:
+    peak_position: 0.25
+    local_correlation: 0.40
+    global_correlation: 0.35
+    peak_shape: 0.10
+    mw_consistency: 0.25
+    stoichiometry: 0.10
+  known_complexes:
+    enabled: false
+    output_dir: data/output/known_complexes
+    complex_portal_files:
+      - main/data/complex_portal_dbs/complex_portal_ecoli_2026-05-29-04-04.tsv
+      - main/data/complex_portal_dbs/complex_portal_s_pombe_2026-05-29-04-05.tsv
+    use_name_alias_gene_tokens: true
+    mapping_files: []
+    min_mapped_subunits: 2
+    run_ccprofiler: false
+    traces_artifact: proteoform_traces
+    ccprofiler:
+      corr_cutoff: 0.80
+      window_size: 15
+      parallelized: false
+      n_cores: 1
+      collapse_method: apex_only
+      perturb_cutoff: "5%"
+      rt_height: 5
+      smoothing_length: 11
+      score: true
+      qvalue: true
+      best_features_only: false
+
+complex_classifier:
+  enabled: false
+  mode: edge_model
+  output_dir: data/output/complex_classifier
+  inputs:
+    use_filtered_proteoform_features: true
+    use_proteoform_traces: true
+    use_existing_interaction_scores: true
+    existing_interaction_score_column: heuristic_interaction_score
+  candidate_edges:
+    max_apex_distance: 6
+    exclude_same_protein: true
+    include_same_protein_proteoform_pairs: false
+    min_feature_quality: null
+    require_overlap_or_correlation: false
+  known_complex_labels:
+    enabled: true
+    known_complex_dir: data/output/known_complexes
+    project_mapping_file: data/output/known_complexes/known_complex_project_mapping.tsv
+    hypotheses_file: data/output/known_complexes/known_complex_hypotheses_ccprofiler.tsv
+    min_mapped_members_per_complex: 2
+    label_level: protein_pair
+    mapping_confidence_column: mapping_confidence
+    allowed_mapping_confidence:
+      - ortholog_one_to_one
+      - ortholog_one_to_many
+      - accession_or_gene_supported
+      - gene_name_exact
+    exclude_name_token_only_mappings: true
+  orthology:
+    enabled: true
+    mode: user_supplied_table
+    file: data/annotation/orthology_mapping.tsv
+    required_columns:
+      - source_organism
+      - source_gene
+      - source_protein_id
+      - target_organism
+      - target_gene
+      - target_protein_id
+      - orthology_type
+      - mapping_confidence
+    allow_missing_file: true
+  decoys:
+    enabled: true
+    n_decoys_per_positive: 20
+    random_seed: 1001
+    strategies:
+      - matched_random_pairs
+      - apex_mismatched_pairs
+      - protein_label_permutation
+      - hard_background_pairs
+    match_on:
+      - sample_id
+      - abundance_bin
+      - feature_quality_bin
+      - apex_fraction_bin
+    min_apex_distance_for_mismatch: 8
+  features:
+    include_existing_heuristic_score: true
+    include_peak_position_features: true
+    include_local_profile_features: true
+    include_global_profile_features: true
+    include_mw_features: true
+    include_stoichiometry_features: true
+    include_feature_quality_features: true
+    include_replicate_consistency_features: true
+    include_semi_specific_features: true
+    include_prior_features_in_training: false
+    include_prior_features_in_final_ranking: true
+  models:
+    primary: glmnet_logistic
+    benchmark:
+      - ranger_probability_forest
+      - kernlab_svm
+    fallback_to_stats_glm: true
+    cross_validation:
+      enabled: true
+      method: grouped_vfold
+      group_by: source_complex_id
+      v: 5
+    performance_metrics:
+      - pr_auc
+      - roc_auc
+      - decoy_fdr_at_threshold
+      - known_pair_enrichment
+  graph_calling:
+    enabled: true
+    edge_score_column: ml_co_complex_edge_score
+    thresholds:
+      - 0.50
+      - 0.70
+      - 0.90
+    min_members: 2
+    min_edge_density: 0.5
+    methods:
+      - connected_components
+      - hub_neighborhoods
+  exports:
+    write_feature_pair_table: true
+    write_training_table: true
+    write_known_positive_pairs: true
+    write_decoy_pairs: true
+    write_predicted_edges: true
+    write_candidate_complexes: true
+    write_candidate_complex_members: true
+    write_model_object: true
+    write_report: true
+  cache:
+    enabled: true
+    invalidate_on_config_change: true
+    invalidate_on_input_change: true
+
+differential_abundance:
+  enabled: false
+  output_dir: data/output/differential_abundance
+  function_file: null
+  extract: subunits_detected
+  imputeZero: true
+  fill_values: true
+  compare_between: Condition
+  measuredOnly: false
+  contrast_numerator: null
+  contrast_denominator: null
+  reverse_log2fc: false
+  normalize_contrast_direction: true
+  summary_level: proteoform
+  manhattan:
+    enabled: false
+    min_replicates_per_condition: 2
+    require_complete_replicates: true
+    missing_fraction_value: 0
+    normalization: paired_replicate_max
+    impute_missing_profiles: true
+    include_zero_profiles: true
+    p_adjust_method: BH
+    keep_pairwise_distances: true
+  p_adjust_cutoff: 0.05
+  log2fc_cutoff: 1
+  write_volcano_plots: false
+  verbose: false
+
+viewer:
+  enabled: true
+  output_prefix: complexome_pipeline_
+  output_dir: data/output/viewer
+  output_subdir: null
+  short_filenames: true
+  merge_differential_abundance: true
+  da_summary_candidates: []
+  write_combined_table: true
+  combined_feature_type_column: feature_type
+  proteoform_identifier_pattern: "_"
+  predicted_mw_column: "Pred. Protein MW [kDa]"
+  metadata_short_suffix_peptide: ccprofiler_peptide
+  metadata_short_suffix_proteoform: ccprofiler_proteoform
+  metadata:
+    legend: "MS intensity per fraction versus fraction number."
+    colors:
+      - "#1f77b4"
+      - "#ff7f0e"
+      - "#2ca02c"
+      - "#d62728"
+    lines:
+      - solid
+      - dot
+    widths: [1, 1, 1, 1]
+    peptide:
+      maintitle: "CCprofiler peptide-level complexome export"
+      comments: "Peptide-level profiles exported from tracesList outputs."
+      short: null
+    proteoform:
+      maintitle: "CCprofiler proteoform-level complexome export"
+      comments: "Proteoform-level representative profiles exported from tracesList outputs."
+      short: null
+    mw_descending_left_to_right: true
+
+trace_features:
+  enabled: true
+  output_dir: data/output/trace_features
+  stable_id_column: protein_id
+  protein:
+    entity_type_label: protein
+    entity_id_column: protein_id
+  proteoform:
+    entity_type_label: proteoform
+    entity_id_column: proteoform_id
+  peptide:
+    entity_id_column: peptide_id
+  filenames:
+    protein_proteoform_table: ccprofiler_trace_features_protein_proteoform.tsv
+    peptide_table: ccprofiler_trace_features_peptide.tsv
+
+explorer_app:
+  enabled: false
+  output_dir: data/output/explorer_app
+  deprecated: true
+
+minimal_viewer:
+  enabled: false
+  output_dir: data/output/minimal_viewer
+  deprecated: true
+
+data_viewer:
+  # Requires populated output from cleavage_migration. Leave input_dir null for a normal run.
+  cleavage_features:
+    enabled: false
+    input_dir: null
+  highlight_unimod_ids: null # inherit biological_unimod_ids; [] hides PTM marks initially
+  highlight_semi_specific: true
+  enabled: true
+  output_dir: data/output/data_viewer
+  contract_version: complexome-viewer-v1
+  shard_count: 256
+  max_shard_uncompressed_bytes: 10000000
+  auto_sidecars: true
+  checksums: true
+  presentation:
+    profile_x_axis:
+      display_direction: high_mw_left
+      source_coordinate: fraction_order
+      derived_coordinate: calibrated_mw_kda
+      calibration_scope: profile_column
+      behavior_when_mw_unavailable: increasing_fraction_left_to_right
+      mirror_profiles: false
+  input:
+    profile_tsv: null
+    # Optional explicit FASTA for monomeric protein mass fallback. If omitted,
+    # the exporter uses paths.fasta_file, then input.files.fasta.
+    protein_fasta: null
+    # For independently calibrated lanes, use one object per source instead of
+    # profile_tsv/profile_tsvs and pair it with its aligned MW metadata.
+    profile_sources: []
+    # For a multi-condition network viewer, declare one peptide map per source
+    # condition. Exact duplicate records are unioned with provenance retained.
+    peptide_map_sources: []
+    metadata_json: null
+    fraction_axis_tsv: null
+    profile_column_pattern: "^[^|]+\\|[1-9][0-9]*$"
+    id_column: null
+    profile_value_type: processed
+    peptide_coordinates_tsv: null
+    identified_ptm_sites_tsv: null
+    reference_ptm_sites_tsv: null
+    profile_point_stats_tsv: null
+    fraction_peptide_evidence_tsv: null
+    # Multi-condition sidecars accept path and condition for each source.
+    profile_point_stats_tsvs: []
+    fraction_peptide_evidence_tsvs: []
+    called_features_tsv: null
+    interaction_edges_tsv: null
+    candidate_complexes_tsv: null
+    expected_complexes_tsv: null
+  minimal:
+    enabled: true
+    max_network_edges: 10000
+  quant:
+    enabled: true
+  extended:
+    # Power-user mode; outside the public v0.1 workflow-manager contract.
+    enabled: false
+  portal_package:
+    # Separate data-only transfer package for a server-owned shared viewer.
+    enabled: false
+    contract_version: "1.0"
+    dataset_id: null
+    dataset_mode: null
+    output_dir: data/output/portal_bundle
+    source_level: combined
+    taxonomy_id: null
+    create_zip: true
+    evidence:
+      shard_count: 64
+    significance:
+      adjusted_p_value: 0.05
+      absolute_log2_fold_change: 0
+    contrasts: []
+  related_viewers: []
+
+explorer:
+  enabled: true
+  max_selected_profiles: 12
+  profile_view:
+    interactive: true
+    click_to_inspect_fraction: true
+    show_raw_evidence_on_click: true
+    show_processed_evidence_on_click: true
+    show_imputation_status: true
+  peptide_map:
+    simplify_table: true
+    include_ptm_scaffold: true
+    include_uniprot_feature_overlap: true
+    show_uniprot_modification_sites_in_table: true
+    show_uniprot_modification_sites_visually: false
+  network:
+    search_autocomplete: true
+    hide_raw_edges_by_default: true
+    allow_add_node_to_profile_view: true
+    allow_add_edge_to_profile_view: true
+    allow_add_complex_members_to_profile_view: true
+
+contracts:
+  viewer_required_id_column: protein_id
+  viewer_profile_column_pattern: "sample|fraction"
+  peptide_profile_id_column: peptide_id
+  proteoform_profile_id_column: proteoform_id
+
+output_contracts:
+  contract_version: prepared-data-v0.2
+  reference_pcp: null
+  prepared_artifacts:
+    standardized_search_table: data/output/prepared_inputs/standardized_search_table.tsv.gz
+    pcp_data_for_ccprofiler: data/output/prepared_inputs/pcp_data_for_ccprofiler.tsv
+    trace_annotation_enriched: data/output/prepared_inputs/trace_annotation_enriched.tsv
+    fraction_annotation_standardized: data/output/prepared_inputs/fraction_annotation_standardized.tsv
+    prepared_data_bundle: rds/prepared_data_bundle.rds
+
+stage_execution:
+  default_order:
+    - contracts
+    - analysis_decision
+    - annotation_qc
+    - prepare_data
+    - apply_fraction_exclusions
+    - cross_run_normalization
+    - trace_processing
+    - proteoform_calling
+    - differential_abundance
+    - interaction_scoring
+    - terminal_exports
+    - data_viewer
+
+qc_reporting:
+  write_prepare_summary: true
+  write_pcp_reference_comparison: true

@@ -1,0 +1,258 @@
+# Authoritative final mitochondrial-only configuration for the standardized complexome pipeline.
+# Paths are relative to root_dir, which is itself relative to this YAML file.
+version: "v1.0"
+root_dir: "."
+
+analysis:
+  version: "v1_mitochondrial"
+  description: "MitoCoP-restricted ICP55 versus WT semi-specific human complexome analysis."
+
+project:
+  id: "nv000_native_cleavage"
+  name: "NV000 ICP55 mitochondrial complexome semi-specific search"
+  species: "Homo sapiens"
+  taxonomy_id: 9606
+  version: "v1"
+
+input:
+  mode: "existing_pcp"
+  files:
+    fragpipe_psm: null
+    diann_report: null
+    existing_pcp: "../../data/nv000_summarized_peptide_quant_long.tsv"
+    fasta: "../../data/reference/UP000005640_9606_homo_sapiens_reference_2025_03.fasta"
+
+paths:
+  input_dir: "data/input"
+  output_dir: "data/output"
+  reports_dir: "reports"
+  prepared_dir: "data/output/prepared_inputs"
+  fraction_annotation: "../../data/fraction_annotation.tsv"
+  trace_annotation: null
+  protein_annotation: "../../data/reference/human_UP000005640_uniprot_2025-08-13.tsv"
+  calibration_table: "../../data/calibration_standards.tsv"
+  fasta_file: "../../data/reference/UP000005640_9606_homo_sapiens_reference_2025_03.fasta"
+  fragpipe_psm_tsv: null
+  diann_report_parquet: null
+  diann_report_tsv: null
+  existing_pcp: "../../data/nv000_summarized_peptide_quant_long.tsv"
+  reference_pcp: null
+
+existing_pcp:
+  protein_id_column: "protein"
+  peptide_id_column: "nterm_modif_peptide"
+  filename_column: "sample_name"
+  intensity_column: "intensity"
+  peptide_sequence_column: "peptide"
+
+# The reviewed inclusion set is the finalized 947-gene NV000 mitochondrial
+# matrix mapped one-to-one to UniProt accessions. Filtering happens inside
+# prepare_data before termini/PTM annotation, PCP collapse, normalization,
+# trace processing, and feature calling.
+protein_filtering:
+  list:
+    enabled: true
+    file: "../../data/reference/nv000_icp55_mitochondrial_protein_inclusion.tsv"
+    mode: "include"
+    protein_id_column: "protein_id"
+  tags:
+    enabled: true
+    match: "prefix"
+    case_sensitive: false
+    contaminant_tags: []
+    reverse_tags:
+      - "REV_"
+      - "REVERSE_"
+      - "DECOY_"
+
+runtime:
+  seed: 101
+  n_cores: 4
+  fail_fast: true
+  verbose: true
+
+cache:
+  enabled: true
+  dir: "cache_rds"
+  namespace: "nv000_native_cleavage"
+
+artifacts:
+  dir: "rds"
+
+semi_specific_annotation:
+  enabled: true
+  method: "terminer"
+  reinstall_terminer: false
+  force_reannotation: false
+  allow_missing_terminer: false
+  fasta_required: true
+  enzyme: "trypsin"
+  sense: "C"
+  specificity: "K|R"
+  specificity_mode: "semi_specific"
+  organism: "human"
+  retain_unannotated_peptides: true
+  terminer_install:
+    method: "none"
+    local_path: null
+    github_repo: null
+
+ptm_annotation:
+  enabled: true
+
+manual_fraction_filtering:
+  enabled: false
+  apply_manual_exclusions: true
+  apply_candidate_suggestions: false
+  exclusions: []
+
+normalization:
+  enabled: true
+  method: "loess_only"
+  loess_span: 0.1
+
+mw_calibration:
+  enabled: true
+  calibration_table: "../../data/calibration_standards.tsv"
+  require_calibration_table: true
+  skip_mw_dependent_steps_without_calibration: false
+  min_fractions_for_final_processing: 7
+
+conditions:
+  control: "WT"
+  treatment: "ICP55"
+
+analysis_focus:
+  mode: "auto"
+  strict_minimum_inputs: true
+  required_inputs:
+    fasta_file: true
+    protein_annotation: true
+  calibration:
+    mode: "auto"
+  quantitative:
+    min_conditions: 2
+    min_replicates_per_condition: 2
+    enable_ccprofiler_differential: true
+    enable_manhattan: true
+  stage_routing:
+    enabled: true
+  write_contract: true
+
+interaction_scoring:
+  enabled: true
+  output_dir: "data/output/interaction_scoring"
+
+differential_abundance:
+  enabled: true
+  output_dir: "data/output/differential_abundance"
+  contrast_numerator: "ICP55"
+  contrast_denominator: "WT"
+  manhattan:
+    enabled: true
+
+viewer:
+  enabled: true
+  output_dir: "data/output/viewer"
+  prefix: "nv000_native_cleavage"
+  write_combined_table: true
+
+data_viewer:
+  cleavage_features:
+    enabled: true
+    input_dir: null
+  enabled: true
+  output_dir: "data/output/data_viewer"
+  contract_version: "complexome-viewer-v1"
+  shard_count: 256
+  max_shard_uncompressed_bytes: 10000000
+  auto_sidecars: true
+  checksums: true
+  presentation:
+    profile_x_axis:
+      display_direction: "high_mw_left"
+      source_coordinate: "fraction_order"
+      derived_coordinate: "calibrated_mw_kda"
+      calibration_scope: "profile_column"
+      behavior_when_mw_unavailable: "increasing_fraction_left_to_right"
+      mirror_profiles: false
+  input:
+    profile_tsv: null
+    protein_fasta: null
+    profile_sources: []
+    peptide_map_sources: []
+    metadata_json: null
+    fraction_axis_tsv: null
+    profile_column_pattern: "^[^|]+\\|[1-9][0-9]*$"
+    id_column: null
+    profile_value_type: "processed"
+  minimal:
+    enabled: true
+    max_network_edges: 4000
+  quant:
+    enabled: true
+  extended:
+    # For power users; outside the stable public workflow-manager contract.
+    enabled: false
+  portal_package:
+    enabled: false
+    contract_version: "1.0"
+    dataset_id: "nv000-icp55-complexome-semi-search-mitochondrial"
+    dataset_mode: "quantitative"
+    output_dir: "data/output/portal_bundle"
+    source_level: "combined"
+    taxonomy_id: 9606
+    create_zip: true
+    evidence:
+      shard_count: 64
+  related_viewers: []
+
+steps:
+  run:
+    - contracts
+    - analysis_decision
+    - annotation_qc
+    - prepare_data
+    - apply_fraction_exclusions
+    - cross_run_normalization
+    - trace_processing
+    - proteoform_calling
+    - differential_abundance
+    - interaction_scoring
+    - cleavage_migration
+    - terminal_exports
+    - data_viewer
+
+cleavage_migration:
+  enabled: true
+  numerator: ICP55
+  denominator: WT
+  paired_replicates: true
+  min_reference_sequences: 3
+  patterns:
+    - name: ICP55
+      orientation: "N"
+      position_min: 1
+      position_max: 120
+      p1: ["Y", "F", "L", "Q", "R"]
+      p1_prime: ["A", "S", "G", "T"]
+  priority: {min_abs_log2: 1, min_concordant_pairs: 3}
+  peaks:
+    min_replicates: 2
+    min_consecutive: 2
+    min_peak_points: 3
+    min_prominence: 0.2
+    window_height_fraction: 0.25
+    replicate_apex_tolerance: 1
+    pair_apex_tolerance: 3
+    min_joint_fractions: 2
+  network:
+    apex_tolerance: 2
+    window_radius: 6
+    min_joint_fractions: 4
+    min_replicates: 2
+    background_min_proteins: 20
+    background_apex_tolerance: 2
+    background_log2_abundance_tolerance: 1
+    background_width_tolerance: 2
+    background_coverage_tolerance: 2

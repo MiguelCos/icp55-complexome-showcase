@@ -1,0 +1,85 @@
+{
+  "endpoints": [
+    {
+      "id": "data_download",
+      "status": "historical",
+      "prerequisites": [
+        "Public HTTPS, Python 3.9+, about 172 GB"
+      ],
+      "commands": [
+        "python examples/NV000/scripts/raw_files.py --raw-dir work/raw --download"
+      ],
+      "expected_output_object_ids": [
+        "selected-files"
+      ],
+      "receipt_object_id": "",
+      "reason": "Selected manifest and held file sizes verified. The contemporaneous download receipt and public digests are unavailable."
+    },
+    {
+      "id": "reading_site",
+      "status": "verified",
+      "prerequisites": [
+        "Frozen nv000_cv06_20261126 viewer, Python 3.9+, Node 22+ and Chromium for browser checks"
+      ],
+      "commands": [
+        "python examples/NV000/scripts/pages/build.py /path/to/nv000_cv06_20261126/data_viewer reproduction/site",
+        "python -m http.server 8000 --directory reproduction/site"
+      ],
+      "expected_output_object_ids": [
+        "public-viewer-receipt"
+      ],
+      "receipt_object_id": "public-viewer-receipt",
+      "reason": "The public snapshot is checksummed against its declared parent, and the four hit links were exercised in a browser."
+    },
+    {
+      "id": "processed_analysis",
+      "status": "verified",
+      "prerequisites": [
+        "Base R 4.4.3 and the bundled processed showcase inputs"
+      ],
+      "commands": [
+        "Rscript --vanilla examples/NV000/scripts/showcase.R reproduction/showcase"
+      ],
+      "expected_output_object_ids": [
+        "profiles",
+        "lane_detection",
+        "plot-HSPD1",
+        "plot-UQCRC1",
+        "plot-NDUFAF7",
+        "plot-MTERF4"
+      ],
+      "receipt_object_id": "verification",
+      "reason": "Bounded showcase reproduction from frozen processed inputs."
+    },
+    {
+      "id": "native_processing",
+      "status": "historical",
+      "prerequisites": [
+        "R5 source, pinned R environment and six supplied inputs"
+      ],
+      "commands": [
+        "Follow docs/RUNNING.md for the historical stage list and separate viewer export"
+      ],
+      "expected_output_object_ids": [
+        "terminal-tables"
+      ],
+      "receipt_object_id": "runtime-report",
+      "reason": "Original scientific stages completed. See the viewer size failure in the verification report."
+    },
+    {
+      "id": "raw_search",
+      "status": "historical",
+      "prerequisites": [
+        "FragPipe 24.0, recorded tools, public acquisitions and reconstructed FASTA"
+      ],
+      "commands": [
+        "Follow examples/NV000/docs/fragpipe.md to run full-search.workflow then requantify.workflow"
+      ],
+      "expected_output_object_ids": [
+        "search-psms"
+      ],
+      "receipt_object_id": "search-protocol",
+      "reason": "The original successful logs were used. A complete new search is pending."
+    }
+  ]
+}

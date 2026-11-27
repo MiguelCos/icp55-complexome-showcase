@@ -1,0 +1,95 @@
+version: "v0.1"
+root_dir: "."
+
+project:
+  id: synthetic_calibrated
+  name: Synthetic Calibrated Complexome Fixture
+  species: synthetic
+  version: "v0.1.0"
+
+input:
+  mode: existing_pcp
+  files:
+    existing_pcp: data/input/existing_pcp.tsv
+    fasta: data/reference/proteins.fasta
+
+paths:
+  input_dir: data/input
+  output_dir: data/output
+  reports_dir: reports
+  prepared_dir: data/output/prepared_inputs
+  fraction_annotation: data/annotation/fraction_annotation.tsv
+  protein_annotation: data/annotation/protein_annotation.tsv
+  calibration_table: data/annotation/calibration_table.tsv
+  fasta_file: data/reference/proteins.fasta
+  existing_pcp: data/input/existing_pcp.tsv
+
+cache:
+  enabled: true
+  dir: cache_rds
+
+artifacts:
+  dir: rds
+
+existing_pcp:
+  protein_id_column: protein_id
+  peptide_id_column: peptide_id
+  filename_column: filename
+  intensity_column: intensity
+  peptide_sequence_column: peptide_sequence
+
+semi_specific_annotation:
+  enabled: false
+  allow_missing_terminer: true
+
+ptm_annotation:
+  enabled: false
+
+normalization:
+  enabled: false
+
+manual_fraction_filtering:
+  enabled: false
+  exclusions: []
+
+mw_calibration:
+  enabled: true
+  calibration_table: data/annotation/calibration_table.tsv
+  require_calibration_table: true
+  min_fractions_for_final_processing: 15
+
+analysis_focus:
+  mode: network
+  strict_minimum_inputs: true
+  calibration:
+    mode: required
+  stage_routing:
+    enabled: true
+
+interaction_scoring:
+  enabled: false
+
+data_viewer:
+  # This fixture deliberately disables interaction scoring, so it cannot
+  # satisfy the strict network-presentation contract. Viewer generation is
+  # exercised by synthetic-first-pass and the dedicated viewer smoke suites.
+  enabled: false
+  output_dir: data/output/data_viewer
+  contract_version: complexome-viewer-v1
+  shard_count: 4
+  minimal:
+    enabled: true
+  quant:
+    enabled: true
+  extended:
+    enabled: false
+
+steps:
+  run:
+    - contracts
+    - analysis_decision
+    - annotation_qc
+    - prepare_data
+    - trace_processing
+    - proteoform_calling
+    - terminal_exports

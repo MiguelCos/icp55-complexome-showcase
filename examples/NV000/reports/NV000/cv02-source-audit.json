@@ -1,0 +1,14 @@
+{
+  "result": "passed",
+  "run_id": "nv000_20261125_cv02",
+  "source_commit": "3d60befd374b7bc12e1c1d9b36e0b365a4f8b26a",
+  "scientific_parent": "nv000_20261124_cleave01_off",
+  "matched_normalized_measurements": 215367,
+  "exported_boundary_profile_rows": 220275,
+  "matched_benchmark_positive_cells": 92,
+  "matched_native_differential_records": 6507,
+  "unmatched_native_or_exported_measurements": 0,
+  "numeric_tolerance": 1e-12,
+  "exported_feature_rows": 6677,
+  "identification_score_measurements": 0
+}

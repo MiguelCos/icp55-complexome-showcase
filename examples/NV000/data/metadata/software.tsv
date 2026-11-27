@@ -1,0 +1,8 @@
+software_id	name	version	revision	source_url	license_or_access
+r	R	4.4.3		https://www.r-project.org	GPL-2 or GPL-3
+fragpipe	FragPipe	24.0		https://fragpipe.nesvilab.org	Upstream terms for individual components
+msfragger	MSFragger	4.4.1		https://msfragger.nesvilab.org	Upstream search-engine license
+ionquant	IonQuant	1.11.20		https://ionquant.nesvilab.org	Upstream license
+ccprofiler	CCprofiler	0.99.1		https://github.com/CCprofiler/CCprofiler	Upstream repository terms
+terminer	TermineR	1.4.3		https://github.com/MiguelCos/TermineR	GPL-3.0
+python	Python	3.9+		https://www.python.org	PSF license

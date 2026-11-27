@@ -1,0 +1,32 @@
+extends: ../../../../main/config/pipeline_config_minimal_template.yaml
+root_dir: "."
+
+project:
+  id: focus_network_2x1
+  name: Analysis-focus network 2x1 fixture
+  species: synthetic
+  version: "v0.1"
+
+input:
+  mode: existing_pcp
+  files:
+    existing_pcp: input/existing_pcp.tsv
+    fasta: input/proteins.fasta
+
+paths:
+  existing_pcp: input/existing_pcp.tsv
+  fraction_annotation: input/fraction_annotation.tsv
+  protein_annotation: input/protein_annotation.tsv
+  fasta_file: input/proteins.fasta
+  calibration_table: input/calibration_table.tsv
+  output_dir: output
+  reports_dir: reports
+  prepared_dir: output/prepared_inputs
+
+mw_calibration:
+  calibration_table: input/calibration_table.tsv
+
+analysis_focus:
+  mode: auto
+  calibration:
+    mode: auto

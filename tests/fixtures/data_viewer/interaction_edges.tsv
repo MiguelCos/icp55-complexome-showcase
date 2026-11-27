@@ -1,0 +1,3 @@
+pair_id	condition	entity_id	entity_id_b	entity_profile_id	entity_profile_id_b	protein_id	protein_id_b	gene_name	gene_name_b	feature_entity_id	feature_entity_id_b	source_node_id	target_node_id	interaction_score	qvalue	edge_resolution_class
+E1	WT	P001-pf1	P002	P001-pf1	P002	P001	P002	KIN1	COMP2	F-P001-1	F-P002-1	WT||F-P001-1	WT||F-P002-1	0.88	0.01	proteoform_specific
+E1	ICP55	P001-pf1	P002	P001-pf1	P002	P001	P002	KIN1	COMP2	F-P001-1	F-P002-1	ICP55||F-P001-1	ICP55||F-P002-1	0.82	0.02	proteoform_specific

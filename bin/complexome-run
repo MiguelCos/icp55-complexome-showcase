@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+default_image="complex-proteoform-terminomics:0.1.0"
+image="${COMPLEX_PROTEOFORM_TERMINOMICS_IMAGE:-${COMPLEXOME_IMAGE:-${default_image}}}"
+project_dir=""
+config_path=""
+dry_run=false
+pipeline_args=()
+
+usage() {
+  cat <<'EOF'
+Usage:
+  complexome-run --project DIR --config PATH [pipeline arguments]
+
+Host options:
+  --project DIR   Project directory mounted read/write at /work.
+  --config PATH   YAML path relative to the project directory.
+  --image IMAGE   Override the container image.
+  --dry-run       Print the Docker command without executing it.
+
+Pipeline arguments include --validate, --stage, --stages, --force, and --viewer.
+COMPLEX_PROTEOFORM_TERMINOMICS_IMAGE can override the default image. COMPLEXOME_IMAGE remains a compatibility alias.
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --project)
+      project_dir="${2:-}"
+      shift 2
+      ;;
+    --project=*)
+      project_dir="${1#--project=}"
+      shift
+      ;;
+    --config)
+      config_path="${2:-}"
+      shift 2
+      ;;
+    --config=*)
+      config_path="${1#--config=}"
+      shift
+      ;;
+    --image)
+      image="${2:-}"
+      shift 2
+      ;;
+    --image=*)
+      image="${1#--image=}"
+      shift
+      ;;
+    --dry-run)
+      dry_run=true
+      shift
+      ;;
+    --help|-h)
+      usage
+      exit 0
+      ;;
+    *)
+      pipeline_args+=("$1")
+      shift
+      ;;
+  esac
+done
+
+if [[ -z "${project_dir}" || -z "${config_path}" ]]; then
+  usage >&2
+  exit 2
+fi
+if [[ ! -d "${project_dir}" ]]; then
+  echo "complexome-run: project directory does not exist: ${project_dir}" >&2
+  exit 2
+fi
+
+project_dir="$(cd "${project_dir}" && pwd -P)"
+if [[ "${config_path}" = /* ]]; then
+  case "${config_path}" in
+    "${project_dir}"/*) config_path="${config_path#"${project_dir}"/}" ;;
+    *)
+      echo "complexome-run: config must be inside the project directory." >&2
+      exit 2
+      ;;
+  esac
+fi
+if [[ ! -f "${project_dir}/${config_path}" ]]; then
+  echo "complexome-run: config file does not exist: ${project_dir}/${config_path}" >&2
+  exit 2
+fi
+
+docker_args=(
+  run --rm
+  --mount "type=bind,source=${project_dir},target=/work"
+  --workdir /work
+  --env COMPLEXOME_PROJECT_ROOT=/work
+)
+if command -v id >/dev/null 2>&1; then
+  docker_args+=(--user "$(id -u):$(id -g)")
+fi
+docker_args+=("${image}" --config "/work/${config_path}")
+docker_args+=("${pipeline_args[@]}")
+
+if [[ "${dry_run}" == true ]]; then
+  printf 'docker'
+  printf ' %q' "${docker_args[@]}"
+  printf '\n'
+  exit 0
+fi
+
+exec docker "${docker_args[@]}"
+

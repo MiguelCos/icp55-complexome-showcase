@@ -1,0 +1,238 @@
+# Copy this file into a new project folder and edit the paths below.
+# The full default/reference template remains `main/config/pipeline_config_template.yaml`.
+
+version: "v1.0"
+root_dir: "."
+
+analysis:
+  version: "v1.0_minimal_project"
+  description: "Minimal standardized complexome pipeline configuration."
+
+project:
+  id: replace_with_project_id
+  name: Replace With Project Name
+  species: null
+  version: "v1.0"
+
+input:
+  mode: fragpipe_psm
+  files:
+    fragpipe_psm: data/input/psm.tsv
+    diann_report: data/input/report.parquet
+    existing_pcp: data/input/pcp_data_for_ccprofiler.tsv
+    fasta: data/reference/proteins.fasta
+
+paths:
+  input_dir: data/input
+  output_dir: data/output/replace_with_project_id
+  reports_dir: reports/replace_with_project_id
+  prepared_dir: data/output/replace_with_project_id/prepared_inputs
+  fraction_annotation: data/annotation/fraction_annotation.tsv
+  trace_annotation: null
+  protein_annotation: data/annotation/protein_annotation.tsv
+  calibration_table: data/annotation/calibration_table.tsv
+  fasta_file: data/reference/proteins.fasta
+  diann_report_parquet: data/input/report.parquet
+  diann_report_tsv: data/input/report.tsv
+  fragpipe_psm_tsv: data/input/psm.tsv
+  existing_pcp: data/input/pcp_data_for_ccprofiler.tsv
+  reference_pcp: null
+
+cache:
+  enabled: true
+  dir: cache_rds/replace_with_project_id
+  namespace: replace_with_project_id
+
+artifacts:
+  # Intermediate RDS filenames are internal defaults; set `overrides` only
+  # when a project must use a custom artifact path.
+  dir: rds/replace_with_project_id
+
+runtime:
+  seed: 101
+  n_cores: 4
+  fail_fast: true
+  verbose: true
+
+conversion:
+  filename_suffix: '_converted'
+  intensity_column: Precursor.Quantity
+  q_value_column: Q.Value
+  q_value_max: 0.05
+  include_conditions: null
+
+existing_pcp:
+  protein_id_column: protein_id
+  peptide_id_column: peptide_id
+  filename_column: filename
+  intensity_column: intensity
+  peptide_sequence_column: null
+
+protein_filtering:
+  list:
+    enabled: false
+    file: null
+    mode: exclude
+    protein_id_column: protein_id
+  tags:
+    enabled: true
+    match: prefix
+    case_sensitive: false
+    contaminant_tags: []
+    reverse_tags: ["REV_", "REVERSE_", "DECOY_"]
+
+semi_specific_annotation:
+  enabled: false
+  allow_missing_terminer: true
+  fasta_required: false
+  organism: null
+
+ptm_annotation:
+  enabled: true
+
+protein_feature_annotation:
+  enabled: false
+  required: false
+
+manual_fraction_filtering:
+  enabled: false
+  exclusions: []
+
+mw_calibration:
+  enabled: false
+  calibration_table: data/annotation/calibration_table.tsv
+  require_calibration_table: false
+  skip_mw_dependent_steps_without_calibration: true
+
+  min_fractions_for_final_processing: 7
+orthology:
+  enabled: false
+
+known_complexes:
+  enabled: false
+  mapping:
+    mode: disabled
+
+expected_complexes:
+  enabled: false
+  input_file: null
+  id_column: complex_id
+  name_column: complex_name
+  protein_id_column: protein_id
+  min_mapped_members: 2
+
+complex_classifier:
+  enabled: false
+
+interaction_scoring:
+  enabled: false
+
+condition_feature_calling:
+  enabled: false
+  sample_column: Sample_name
+  condition_column: Condition
+  error_policy: stop
+  output_dir: data/output/replace_with_project_id/condition_feature_calling
+
+differential_abundance:
+  enabled: false
+  output_dir: data/output/replace_with_project_id/differential_abundance
+  function_file: null
+  compare_between: Condition
+  measuredOnly: false
+  summary_level: proteoform
+  manhattan:
+    enabled: false
+    min_replicates_per_condition: 2
+    require_complete_replicates: true
+    missing_fraction_value: 0
+    normalization: paired_replicate_max
+    impute_missing_profiles: true
+    include_zero_profiles: true
+    p_adjust_method: BH
+    keep_pairwise_distances: true
+
+viewer:
+  enabled: true
+  output_dir: data/output/replace_with_project_id/viewer
+  prefix: replace_with_project_id
+  write_combined_table: true
+
+data_viewer:
+  enabled: true
+  output_dir: data/output/replace_with_project_id/data_viewer
+  contract_version: complexome-viewer-v1
+  shard_count: 256
+  auto_sidecars: true
+  presentation:
+    profile_x_axis:
+      display_direction: high_mw_left
+      source_coordinate: fraction_order
+      derived_coordinate: calibrated_mw_kda
+      calibration_scope: profile_column
+      behavior_when_mw_unavailable: increasing_fraction_left_to_right
+      mirror_profiles: false
+  input:
+    profile_tsv: null
+    # Each multi-lane source may declare path + metadata_json so distinct MW
+    # calibrations remain aligned to their own profile columns.
+    profile_sources: []
+    # Required by analysis-focus network exports with >1 condition. Each entry
+    # accepts `path` plus an explicit `condition`.
+    peptide_map_sources: []
+    metadata_json: null
+    fraction_axis_tsv: null
+    profile_column_pattern: "^[^|]+\\|[0-9]+$"
+    id_column: null
+    profile_value_type: processed
+  minimal:
+    enabled: true
+    max_network_edges: 10000
+  quant:
+    enabled: true
+  extended:
+    # Power-user mode; outside the public v0.1 workflow-manager contract.
+    enabled: false
+  related_viewers: []
+
+minimal_viewer:
+  enabled: false
+  deprecated: true
+
+explorer_app:
+  enabled: false
+  deprecated: true
+
+# v0.1 execution router. Leave mode and calibration mode on auto for the
+# standard two-pass workflow.
+analysis_focus:
+  mode: auto
+  strict_minimum_inputs: true
+  required_inputs:
+    fasta_file: true
+    protein_annotation: true
+  calibration:
+    mode: auto
+  quantitative:
+    min_conditions: 2
+    min_replicates_per_condition: 2
+    enable_ccprofiler_differential: true
+    enable_manhattan: true
+  stage_routing:
+    enabled: true
+  write_contract: true
+
+steps:
+  run:
+    - contracts
+    - analysis_decision
+    - annotation_qc
+    - prepare_data
+    - apply_fraction_exclusions
+    - cross_run_normalization
+    - trace_processing
+    - proteoform_calling
+    - differential_abundance
+    - interaction_scoring
+    - terminal_exports
+    - data_viewer

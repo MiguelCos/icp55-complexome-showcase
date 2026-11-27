@@ -1,0 +1,5 @@
+figure_id	panel_id	asset_object_id	source_result_object_id	code_object_id	config_object_id	caption_object_id	report_object_id
+HSPD1	HSPD1	plot-HSPD1	profiles	showcase-code	showcase-settings	showcase-caption	showcase-report
+UQCRC1	UQCRC1	plot-UQCRC1	profiles	showcase-code	showcase-settings	showcase-caption	showcase-report
+NDUFAF7	NDUFAF7	plot-NDUFAF7	profiles	showcase-code	showcase-settings	showcase-caption	showcase-report
+MTERF4	MTERF4	plot-MTERF4	profiles	showcase-code	showcase-settings	showcase-caption	showcase-report

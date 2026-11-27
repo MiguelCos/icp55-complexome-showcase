@@ -1,0 +1,3 @@
+profile_id	profile_col	n_identified_peptides	raw_intensity	normalized_intensity
+P001-pf1	sample|2	1	1500	15
+P001-pf2	sample|2	1	900	10

@@ -1,0 +1,454 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://complexome.dev/schema/portal-data-dictionary-meta/1.0.0",
+  "title": "Complexome portal export data-dictionary meta-schema",
+  "description": "Validates the versioned, machine-readable data dictionary for portal transfer contract 1.0.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "$id",
+    "dictionary_version",
+    "contract_version",
+    "manifest_schema",
+    "dataset_modes",
+    "serialization",
+    "artifacts",
+    "cross_artifact_rules"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "(^|/)portal_data_dictionary\\.schema\\.json$"
+    },
+    "$id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "dictionary_version": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "const": "1.0"
+    },
+    "manifest_schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "dataset_modes": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["network", "quantitative"]
+      },
+      "allOf": [
+        { "contains": { "const": "network" } },
+        { "contains": { "const": "quantitative" } }
+      ]
+    },
+    "serialization": {
+      "$ref": "#/$defs/serialization"
+    },
+    "artifacts": {
+      "type": "object",
+      "required": [
+        "metadata",
+        "profiles",
+        "network_edges",
+        "network_nodes",
+        "differential_abundance",
+        "profile_differential",
+        "peptide_map",
+        "profile_point_stats",
+        "sample_annotations",
+        "profile_peptide_evidence"
+      ],
+      "properties": {
+        "metadata": { "$ref": "#/$defs/artifact" },
+        "profiles": { "$ref": "#/$defs/artifact" },
+        "network_edges": { "$ref": "#/$defs/artifact" },
+        "network_nodes": { "$ref": "#/$defs/artifact" },
+        "differential_abundance": { "$ref": "#/$defs/artifact" },
+        "profile_differential": { "$ref": "#/$defs/artifact" },
+        "peptide_map": { "$ref": "#/$defs/artifact" },
+        "profile_point_stats": { "$ref": "#/$defs/artifact" },
+        "sample_annotations": { "$ref": "#/$defs/artifact" },
+        "profile_peptide_evidence": { "$ref": "#/$defs/artifact" }
+      },
+      "additionalProperties": false
+    },
+    "cross_artifact_rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/crossArtifactRule"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "serialization": {
+      "type": "object",
+      "required": [
+        "encoding",
+        "byte_order_mark",
+        "column_delimiter",
+        "record_delimiter",
+        "header_rows",
+        "decimal_separator",
+        "thousands_separator",
+        "boolean_values",
+        "missing_value",
+        "forbidden_field_characters"
+      ],
+      "properties": {
+        "encoding": { "const": "UTF-8" },
+        "byte_order_mark": { "const": false },
+        "column_delimiter": { "const": "U+0009" },
+        "record_delimiter": { "const": "U+000A" },
+        "header_rows": { "const": 1 },
+        "decimal_separator": { "const": "." },
+        "thousands_separator": { "type": "null" },
+        "boolean_values": {
+          "type": "object",
+          "required": ["true", "false"],
+          "properties": {
+            "true": { "const": "true" },
+            "false": { "const": "false" }
+          },
+          "additionalProperties": false
+        },
+        "missing_value": { "const": "" },
+        "forbidden_field_characters": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["U+0009", "U+000A", "U+000D"]
+          },
+          "allOf": [
+            { "contains": { "const": "U+0009" } },
+            { "contains": { "const": "U+000A" } },
+            { "contains": { "const": "U+000D" } }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "presence": {
+      "type": "object",
+      "required": ["always", "required_modes", "capability"],
+      "properties": {
+        "always": { "type": "boolean" },
+        "required_modes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["network", "quantitative"]
+          }
+        },
+        "capability": {
+          "type": ["string", "null"],
+          "enum": [
+            null,
+            "profiles",
+            "network",
+            "network_nodes",
+            "differential_abundance",
+            "differential_profile",
+            "peptide_map",
+            "point_stats",
+            "peptide_evidence",
+            "sample_annotations"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "rowCardinality": {
+      "type": "object",
+      "required": ["unit", "minimum_when_present"],
+      "properties": {
+        "unit": {
+          "enum": ["documents", "rows", "rows_per_shard"]
+        },
+        "minimum_when_present": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_when_present": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "aggregate_minimum_when_present": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "manifest_count_source": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "field": {
+      "type": "object",
+      "required": ["type", "nullable", "required"],
+      "properties": {
+        "type": {
+          "enum": ["string", "integer", "number", "boolean", "object", "array"]
+        },
+        "nullable": { "type": "boolean" },
+        "required": { "type": "boolean" },
+        "required_modes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["network", "quantitative"]
+          }
+        },
+        "description": { "type": "string" },
+        "fixed_value": true,
+        "allowed_values": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "pattern": { "type": "string", "format": "regex" },
+        "format": { "type": "string" },
+        "minimum": { "type": "number" },
+        "maximum": { "type": "number" },
+        "exclusive_minimum": { "type": "number" },
+        "min_length": { "type": "integer", "minimum": 0 },
+        "min_items": { "type": "integer", "minimum": 0 },
+        "unique_items": { "type": "boolean" },
+        "items": { "$ref": "#/$defs/field" },
+        "fields": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/field" }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "object" } }, "required": ["type"] },
+          "then": { "required": ["fields"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "array" } }, "required": ["type"] },
+          "then": { "required": ["items"] }
+        }
+      ]
+    },
+    "dynamicColumn": {
+      "type": "object",
+      "required": [
+        "source",
+        "name_pattern",
+        "min_occurs",
+        "type",
+        "nullable",
+        "required"
+      ],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "name_pattern": { "type": "string", "format": "regex" },
+        "min_occurs": { "type": "integer", "minimum": 1 },
+        "type": { "enum": ["integer", "number", "string", "boolean"] },
+        "nullable": { "type": "boolean" },
+        "required": { "type": "boolean" },
+        "minimum": { "type": "number" },
+        "maximum": { "type": "number" },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "foreignKey": {
+      "type": "object",
+      "required": ["columns", "references", "match", "level"],
+      "properties": {
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "references": {
+          "type": "object",
+          "required": ["artifact", "columns"],
+          "properties": {
+            "artifact": {
+              "enum": [
+                "metadata",
+                "profiles",
+                "network_edges",
+                "network_nodes",
+                "differential_abundance",
+                "profile_differential",
+                "peptide_map",
+                "profile_point_stats",
+                "sample_annotations",
+                "profile_peptide_evidence"
+              ]
+            },
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          },
+          "additionalProperties": false
+        },
+        "match": {
+          "enum": ["all", "all_nonempty", "when_target_present", "prefix"]
+        },
+        "level": { "enum": ["must", "should"] },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "sharding": {
+      "type": "object",
+      "required": ["algorithm", "key_column", "bucket_range", "empty_buckets"],
+      "properties": {
+        "algorithm": { "const": "javascript-utf16-code-unit-sum-v1" },
+        "key_column": { "const": "profile_id" },
+        "bucket_range": { "const": "0..shard_count-1" },
+        "empty_buckets": { "const": "omitted" }
+      },
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "format",
+        "manifest_file_key",
+        "manifest_row_key",
+        "presence",
+        "row_cardinality",
+        "description"
+      ],
+      "properties": {
+        "format": { "enum": ["json", "tsv", "tsv_shards"] },
+        "path": { "type": "string", "minLength": 1 },
+        "path_pattern": { "type": "string", "format": "regex" },
+        "manifest_file_key": { "type": "string", "minLength": 1 },
+        "manifest_row_key": { "type": ["string", "null"] },
+        "presence": { "$ref": "#/$defs/presence" },
+        "row_cardinality": { "$ref": "#/$defs/rowCardinality" },
+        "description": { "type": "string" },
+        "fields": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/$defs/field" }
+        },
+        "columns": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/$defs/field" }
+        },
+        "dynamic_columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/dynamicColumn" }
+        },
+        "primary_key": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          ]
+        },
+        "unique_keys": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "foreign_keys": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/foreignKey" }
+        },
+        "additional_columns": { "type": "boolean" },
+        "sharding": { "$ref": "#/$defs/sharding" }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "format": { "const": "json" } }, "required": ["format"] },
+          "then": { "required": ["path", "fields"] }
+        },
+        {
+          "if": { "properties": { "format": { "const": "tsv" } }, "required": ["format"] },
+          "then": {
+            "required": [
+              "path",
+              "columns",
+              "primary_key",
+              "unique_keys",
+              "foreign_keys",
+              "additional_columns"
+            ]
+          }
+        },
+        {
+          "if": { "properties": { "format": { "const": "tsv_shards" } }, "required": ["format"] },
+          "then": {
+            "required": [
+              "path_pattern",
+              "columns",
+              "primary_key",
+              "unique_keys",
+              "foreign_keys",
+              "additional_columns",
+              "sharding"
+            ]
+          }
+        }
+      ]
+    },
+    "crossArtifactRule": {
+      "type": "object",
+      "required": ["rule_id", "level", "kind", "artifacts", "description", "parameters"],
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "level": { "enum": ["must", "should"] },
+        "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "metadata",
+              "profiles",
+              "network_edges",
+              "network_nodes",
+              "differential_abundance",
+              "profile_differential",
+              "peptide_map",
+              "profile_point_stats",
+              "sample_annotations",
+              "profile_peptide_evidence"
+            ]
+          }
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "parameters": { "type": "object" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

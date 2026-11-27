@@ -1,0 +1,82 @@
+version: "v0.1"
+root_dir: "."
+
+project:
+  id: v01_contract_benchmark
+  name: Complexome pipeline v0.1 contract benchmark
+  species: synthetic
+  version: "v0.1"
+
+input:
+  mode: existing_pcp
+  files:
+    existing_pcp: input/existing_pcp.tsv
+    fasta: input/proteins.fasta
+
+paths:
+  fraction_annotation: input/fraction_annotation.tsv
+  existing_pcp: input/existing_pcp.tsv
+  protein_annotation: input/protein_annotation.tsv
+  fasta_file: input/proteins.fasta
+  calibration_table: input/calibration_table.tsv
+  output_dir: run_output
+  reports_dir: run_reports
+  prepared_dir: run_output/prepared_inputs
+
+existing_pcp:
+  protein_id_column: protein_id
+  peptide_id_column: peptide_id
+  filename_column: filename
+  intensity_column: intensity
+  peptide_sequence_column: peptide_sequence
+
+semi_specific_annotation:
+  enabled: false
+  allow_missing_terminer: true
+
+ptm_annotation:
+  enabled: false
+
+normalization:
+  enabled: false
+
+manual_fraction_filtering:
+  enabled: false
+
+mw_calibration:
+  enabled: true
+  calibration_table: input/calibration_table.tsv
+  require_calibration_table: true
+
+differential_abundance:
+  enabled: false
+
+interaction_scoring:
+  enabled: false
+
+data_viewer:
+  enabled: true
+  output_dir: run_output/data_viewer
+  contract_version: complexome-viewer-v1
+  shard_count: 8
+  auto_sidecars: false
+  input:
+    profile_tsv: expected/viewer_profiles.tsv
+    metadata_json: expected/viewer_metadata.json
+    fraction_axis_tsv: expected/fraction_axis.tsv
+    profile_column_pattern: "^[^|]+\\|[0-9]+$"
+    id_column: entity_id
+    fraction_peptide_evidence_tsv: expected/fraction_peptide_evidence.tsv
+  minimal:
+    enabled: true
+  extended:
+    enabled: false
+
+steps:
+  run:
+    - contracts
+    - annotation_qc
+    - prepare_data
+    - apply_fraction_exclusions
+    - terminal_exports
+    - data_viewer

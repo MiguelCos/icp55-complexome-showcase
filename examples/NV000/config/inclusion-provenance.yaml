@@ -1,0 +1,29 @@
+version: "1.0"
+description: "Final curated NV000 mitochondrial protein inclusion set."
+source:
+  matrix_name: "20240718_proteins_mitochondrial_df_ordered.txt"
+  matrix_sha256: "AE46496DAAD479ABB996772CB7D26388787F283EF845DBDF962329AA5EDD4F9F"
+  source_gene_column: "Gene"
+  mapping_table: "proteins_df_ordered2.txt"
+  mapped_genes: 947
+  mapping_cardinality: "one-to-one"
+corroboration:
+  pipeline_test_list: "nv000_icp55_mitochondrial_protein_inclusion.tsv"
+  pipeline_test_list_sha256: "234321C4FECC2FFCB60E5F3894C230D9929E0B0952B583BB1AD16C805400ED69"
+  note: "The later 959-accession viewer matrices contain 12 additional proteins and are not the finalized NV000 inclusion contract."
+current_input_overlap:
+  current_unique_proteins: 3762
+  included_proteins_present: 945
+  included_proteins_absent:
+    - protein_id: "O43325"
+      gene: "LYRM1"
+    - protein_id: "Q86WW8"
+      gene: "COA5"
+  current_proteins_excluded: 2817
+application:
+  stage: "prepare_data"
+  mode: "include"
+  reports:
+    - "protein_filtering_summary.tsv"
+    - "protein_filtering_removed.tsv"
+

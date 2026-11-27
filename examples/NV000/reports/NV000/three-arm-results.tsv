@@ -1,0 +1,4 @@
+run_id	feature_mode	source_commit	native_status	native_exit	verified_scientific_inputs	terminal_profile_inputs	published_sites	source_positive_sites	published_sites_with_strict_pair	strict_measured_S3_pairs	pilot_candidate_rows	pilot_support_eligible_and_protected	protected_outside_cold_filter	actual_newly_admitted	published_matched_pairs_with_both_partners_supported	paired_supported_sites
+nv000_20261124_cleave01_off	off	81a27eec24d5a2018bfac9b333a7dc0308c20b49	complete	0	6	6	107	105	61	85	0	0	0	0		
+nv000_20261124_cleave01_report	report_only	9501fc1b95627d7800cb2dc4a1320024051d0f98	complete	0	6	6	107	105	61	85	3289	832	20	0	63	50
+nv000_20261124_cleave01_discovery	include_in_discovery	38514f55af456f35fb5b7c00e952884761ac6968	complete	0	6	6	107	105	61	85	3289	832	20	19	63	50

@@ -1,0 +1,207 @@
+package	version	source	repository	git_commit
+complexProteoformTerminomics	0.1.0	First-party source		81a9e7550dcad616edfd783f3bf8783deca69871
+R	4.4.3	Native runtime	https://www.r-project.org	
+FragPipe	24.0	Historical search tool (separately installed)	https://fragpipe.nesvilab.org	
+MSFragger	4.4.1	Historical search tool (separately installed)	https://msfragger.nesvilab.org	
+MSBooster	1.4.14	Historical search tool (separately installed)	https://github.com/Nesvilab/MSBooster	
+Percolator	3.7.1	Historical search tool (separately installed)	https://github.com/percolator/percolator	
+Philosopher	5.1.3-RC9	Historical search tool (separately installed)	https://github.com/Nesvilab/philosopher	
+ProteinProphet	bundled with Philosopher 5.1.3-RC9	Historical search tool (separately installed)	https://github.com/Nesvilab/philosopher	
+IonQuant	1.11.20	Historical search tool (separately installed)	https://ionquant.nesvilab.org	
+AnnotationDbi	1.66.0	Bioconductor	Bioconductor 3.19	
+AnnotationFilter	1.28.0	Bioconductor	Bioconductor 3.19	
+BH	1.90.0-1	Repository	CRAN	
+Biobase	2.64.0	Bioconductor	Bioconductor 3.19	
+BiocGenerics	0.50.0	Bioconductor	Bioconductor 3.19	
+BiocIO	1.14.0	Bioconductor	Bioconductor 3.19	
+BiocManager	1.30.25	Repository	CRAN	
+BiocParallel	1.38.0	Bioconductor	Bioconductor 3.19	
+BiocVersion	3.19.1	Bioconductor	Bioconductor 3.19	
+Biostrings	2.72.1	Bioconductor	Bioconductor 3.19	
+CCprofiler	0.99.1	GitHub	CCprofiler	31a304359f425f0d947827cea2a510ead7e18150
+DBI	1.2.3	Repository	CRAN	
+DEoptim	2.2-8	Repository	CRAN	
+DelayedArray	0.30.1	Bioconductor	Bioconductor 3.19	
+GO.db	3.19.1	Bioconductor		
+GOSemSim	2.30.2	Bioconductor	Bioconductor 3.19	
+GenomeInfoDb	1.40.1	Bioconductor	Bioconductor 3.19	
+GenomeInfoDbData	1.2.12	Bioconductor		
+GenomicAlignments	1.40.0	Bioconductor	Bioconductor 3.19	
+GenomicFeatures	1.56.0	Bioconductor	Bioconductor 3.19	
+GenomicRanges	1.56.1	Bioconductor	Bioconductor 3.19	
+IRanges	2.38.0	Bioconductor	Bioconductor 3.19	
+KEGGREST	1.44.1	Bioconductor	Bioconductor 3.19	
+MASS	7.3-65	Repository	CRAN	
+Matrix	1.7-2	Repository	CRAN	
+MatrixGenerics	1.16.0	Bioconductor	Bioconductor 3.19	
+OmaDB	2.20.0	Bioconductor	Bioconductor 3.19	
+ProtGenerics	1.36.0	Bioconductor	Bioconductor 3.19	
+R.methodsS3	1.8.2	Repository	CRAN	
+R.oo	1.27.1	Repository	CRAN	
+R.utils	2.13.0	Repository	CRAN	
+R6	2.6.1	Repository	CRAN	
+RColorBrewer	1.1-3	Repository	CRAN	
+RCurl	1.98-1.14	Repository	CRAN	
+RSQLite	2.3.7	Repository	CRAN	
+Rcpp	1.1.0	Repository	CRAN	
+RcppArmadillo	15.2.3-1	Repository	CRAN	
+RcppEigen	0.3.4.0.0	Repository	CRAN	
+Rhtslib	3.0.0	Bioconductor	Bioconductor 3.19	
+Rmpfr	1.1-2	Repository	CRAN	
+Rsamtools	2.20.0	Bioconductor	Bioconductor 3.19	
+S4Arrays	1.4.1	Bioconductor	Bioconductor 3.19	
+S4Vectors	0.42.0	Bioconductor	Bioconductor 3.19	
+S7	0.2.0	Repository	CRAN	
+SparseArray	1.4.8	Bioconductor	Bioconductor 3.19	
+SparseM	1.84-2	Repository	CRAN	
+SummarizedExperiment	1.34.0	Bioconductor	Bioconductor 3.19	
+TermineR	1.4.3	GitHub	TermineR	ab2f5724137491d9af605678d4c3b94940b783a9
+UCSC.utils	1.0.0	Bioconductor	Bioconductor 3.19	
+XML	3.99-0.17	Repository	CRAN	
+XVector	0.44.0	Bioconductor	Bioconductor 3.19	
+abind	1.4-8	Repository	CRAN	
+ade4	1.7-22	Repository	CRAN	
+ape	5.8	Repository	CRAN	
+arrow	18.1.0.1	Repository	CRAN	
+askpass	1.2.1	Repository	CRAN	
+assertthat	0.2.1	Repository	CRAN	
+base64enc	0.1-3	Repository	CRAN	
+bit	4.0.5	Repository	CRAN	
+bit64	4.0.5	Repository	CRAN	
+bitops	1.0-7	Repository	CRAN	
+blob	1.2.4	Repository	CRAN	
+bslib	0.9.0	Repository	CRAN	
+cachem	1.1.0	Repository	CRAN	
+cli	3.6.5	Repository	CRAN	
+clipr	0.8.0	Repository	CRAN	
+clusterGeneration	1.3.8	Repository	CRAN	
+coda	0.19-4.1	Repository	CRAN	
+codetools	0.2-20	Repository	CRAN	
+colorspace	2.1-0	Repository	CRAN	
+combinat	0.0-8	Repository	CRAN	
+commonmark	2.0.0	Repository	CRAN	
+cpp11	0.5.2	Repository	CRAN	
+crayon	1.5.3	Repository	CRAN	
+curl	7.1.0	Repository	CRAN	
+data.table	1.17.0	Repository	CRAN	
+deSolve	1.40	Repository	CRAN	
+digest	0.6.35	Repository	CRAN	
+doParallel	1.0.17	Repository	CRAN	
+doSNOW	1.0.20	Repository	CRAN	
+dplyr	1.1.4	Repository	CRAN	
+ensembldb	2.28.1	Bioconductor	Bioconductor 3.19	
+evobiR	1.1	Repository	CRAN	
+expm	1.0-0	Repository	CRAN	
+fansi	1.0.6	Repository	CRAN	
+farver	2.1.1	Repository	CRAN	
+fastmap	1.2.0	Repository	CRAN	
+fastmatch	1.1-4	Repository	CRAN	
+fitdistrplus	1.2-4	Repository	CRAN	
+fontawesome	0.5.3	Repository	CRAN	
+foreach	1.5.2	Repository	CRAN	
+formatR	1.14	Repository	CRAN	
+fs	1.6.6	Repository	CRAN	
+futile.logger	1.4.3	Repository	CRAN	
+futile.options	1.0.1	Repository	CRAN	
+geiger	2.0.11	Repository	CRAN	
+generics	0.1.4	Repository	CRAN	
+ggplot2	4.0.1	Repository	CRAN	
+glmnet	4.1-10	Repository	CRAN	
+glue	1.8.0	Repository	CRAN	
+gmp	0.7-5	Repository	CRAN	
+graph	1.82.0	Bioconductor	Bioconductor 3.19	
+gridExtra	2.3	Repository	CRAN	
+gtable	0.3.6	Repository	CRAN	
+here	1.0.1	Repository	CRAN	
+hms	1.1.4	Repository	CRAN	
+htmltools	0.5.8.1	Repository	CRAN	
+httpuv	1.6.16	Repository	CRAN	
+httr	1.4.7	Repository	CRAN	
+httr2	1.2.2	Repository	CRAN	
+igraph	2.0.3	Repository	CRAN	
+isoband	0.3.0	Repository	CRAN	
+iterators	1.0.14	Repository	CRAN	
+janitor	2.2.0	Repository	CRAN	
+jquerylib	0.1.4	Repository	CRAN	
+jsonlite	2.0.0	Repository	CRAN	
+labeling	0.4.3	Repository	CRAN	
+lambda.r	1.2.4	Repository	CRAN	
+later	1.4.4	Repository	CRAN	
+lattice	0.22-6	Repository	CRAN	
+lazyeval	0.2.2	Repository	CRAN	
+lifecycle	1.0.4	Repository	CRAN	
+limma	3.60.6	Bioconductor	Bioconductor 3.19	
+lubridate	1.9.3	Repository	CRAN	
+magrittr	2.0.3	Repository	CRAN	
+maps	3.4.3	Repository	CRAN	
+matrixStats	1.5.0	Repository	CRAN	
+memoise	2.0.1	Repository	CRAN	
+mime	0.13	Repository	CRAN	
+minpack.lm	1.2-4	Repository	CRAN	
+mnormt	2.1.2	Repository	CRAN	
+mvtnorm	1.2-5	Repository	CRAN	
+ncbit	2013.03.29.1	Repository	CRAN	
+nlme	3.1-167	Repository	CRAN	
+numDeriv	2016.8-1.1	Repository	CRAN	
+openssl	2.3.4	Repository	CRAN	
+optimParallel	1.0-2	Repository	CRAN	
+otel	0.2.0	Repository	CRAN	
+phangorn	2.12.1	Bioconductor	CRAN	
+phytools	2.5-2	Repository	CRAN	
+pillar	1.11.1	Repository	CRAN	
+pixmap	0.4-14	Repository	CRAN	
+pkgconfig	2.0.3	Repository	CRAN	
+plogr	0.2.0	Repository	CRAN	
+plyr	1.8.9	Repository	CRAN	
+png	0.1-8	Repository	CRAN	
+pracma	2.4.6	Repository	CRAN	
+preprocessCore	1.66.0	Bioconductor	Bioconductor 3.19	
+prettyunits	1.2.0	Repository	CRAN	
+progress	1.2.3	Repository	CRAN	
+promises	1.5.0	Repository	CRAN	
+proxy	0.4-28	Repository	CRAN	
+purrr	1.0.2	Repository	CRAN	
+quadprog	1.5-8	Repository	CRAN	
+qvalue	2.36.0	Bioconductor	Bioconductor 3.19	
+ranger	0.17.0	Repository	CRAN	
+rappdirs	0.3.3	Repository	CRAN	
+readr	2.1.5	Repository	CRAN	
+reshape	0.8.10	Repository	CRAN	
+reshape2	1.4.4	Repository	CRAN	
+restfulr	0.0.15	Repository	CRAN	
+rjson	0.2.21	Repository	CRAN	
+rlang	1.1.6	Repository	CRAN	
+rprojroot	2.1.1	Repository	CRAN	
+rtracklayer	1.64.0	Bioconductor	Bioconductor 3.19	
+sass	0.4.10	Repository	CRAN	
+scales	1.4.0	Repository	CRAN	
+scatterplot3d	0.3-44	Repository	CRAN	
+segmented	2.1-4	Repository	CRAN	
+seqinr	4.2-36	Repository	CRAN	
+shape	1.4.6.1	Repository	CRAN	
+shiny	1.12.1	Repository	CRAN	
+snakecase	0.11.1	Repository	CRAN	
+snow	0.4-4	Repository	CRAN	
+sourcetools	0.1.7-1	Repository	CRAN	
+sp	2.2-0	Repository	CRAN	
+statmod	1.5.0	Repository	CRAN	
+stringi	1.8.3	Repository	CRAN	
+stringr	1.5.2	Repository	CRAN	
+subplex	1.9	Repository	CRAN	
+survival	3.8-3	Repository	CRAN	
+sys	3.4.3	Repository	CRAN	
+tibble	3.2.1	Repository	CRAN	
+tidyr	1.3.1	Repository	CRAN	
+tidyselect	1.2.1	Repository	CRAN	
+timechange	0.3.0	Repository	CRAN	
+topGO	2.56.0	Bioconductor	Bioconductor 3.19	
+tzdb	0.4.0	Repository	CRAN	
+utf8	1.2.4	Repository	CRAN	
+vctrs	0.6.5	Repository	CRAN	
+viridisLite	0.4.2	Repository	CRAN	
+vroom	1.6.5	Repository	CRAN	
+withr	3.0.2	Repository	CRAN	
+xtable	1.8-4	Repository	CRAN	
+yaml	2.3.9	Repository	CRAN	
+yulab.utils	0.2.3	Repository	CRAN	
+zlibbioc	1.50.0	Bioconductor	Bioconductor 3.19	

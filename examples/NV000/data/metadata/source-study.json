@@ -1,0 +1,11 @@
+{
+  "accession": "PXD068519",
+  "title": "A single-amino-acid cleavage controls mitochondrial complexome stability",
+  "publicationDate": "2026-07-21",
+  "license": "Creative Commons Public Domain (CC0)",
+  "study_doi": "10.1038/s41594-026-01876-7",
+  "archive_api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD068519",
+  "selection": "Exact basenames in the 27 February 2026 NV000 FragPipe DDA manifest",
+  "selection_rows": 174,
+  "snapshot_date": "2026-11-27"
+}

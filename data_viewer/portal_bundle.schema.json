@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://complexome-viewer.local/schema/portal-transfer-1.0.json",
+  "title": "Extended Complexome Viewer Portal Transfer 1.0",
+  "type": "object",
+  "required": [
+    "viewer",
+    "contract_version",
+    "data_dictionary",
+    "dataset_id",
+    "dataset_mode",
+    "presentation",
+    "created_at",
+    "files",
+    "capabilities",
+    "id_column",
+    "profile_columns",
+    "rows",
+    "checksums"
+  ],
+  "properties": {
+    "viewer": { "const": "extended_complexome_viewer" },
+    "contract_version": { "const": "1.0" },
+    "data_dictionary": {
+      "type": "object",
+      "required": ["id", "version", "sha256"],
+      "properties": {
+        "id": { "const": "https://complexome.dev/schema/portal-data-dictionary/1.0.0" },
+        "version": { "const": "1.0.0" },
+        "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      },
+      "additionalProperties": false
+    },
+    "dataset_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "dataset_mode": { "enum": ["network", "quantitative"] },
+    "presentation": {
+      "type": "object",
+      "required": ["default_view", "application", "compatibility_entrypoint"],
+      "properties": {
+        "default_view": { "enum": ["network", "quantitative"] },
+        "application": { "const": "shared_web_viewer" },
+        "entity_level": { "const": "protein" },
+        "compatibility_entrypoint": { "enum": ["minimal_viewer", "quant_viewer"] },
+        "profile_x_axis": {
+          "type": "object",
+          "required": ["display_direction", "source_coordinate", "derived_coordinate", "behavior_when_mw_unavailable", "mirror_profiles"],
+          "properties": {
+            "display_direction": { "const": "high_mw_left" },
+            "source_coordinate": { "const": "fraction_order" },
+            "derived_coordinate": { "const": "calibrated_mw_kda" },
+            "calibration_scope": { "const": "profile_column" },
+            "behavior_when_mw_unavailable": { "const": "increasing_fraction_left_to_right" },
+            "mirror_profiles": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[+-][0-9]{2}:[0-9]{2}$"
+    },
+    "files": {
+      "type": "object",
+      "required": ["metadata", "profiles"],
+      "properties": {
+        "metadata": { "const": "metadata.json" },
+        "profiles": { "const": "profiles.tsv" },
+        "network_edges": { "const": "network_edges.tsv" },
+        "network_nodes": { "const": "network_nodes.tsv" },
+        "differential_abundance": { "const": "differential_abundance.tsv" },
+        "profile_differential": { "const": "profile_differential.tsv" },
+        "peptide_map": { "const": "peptide_map.tsv" },
+        "profile_point_stats": { "const": "profile_point_stats.tsv" },
+        "sample_annotations": { "const": "sample_annotations.tsv" },
+        "profile_peptide_evidence_shards": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[0-9]+$" },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^profile_peptide_evidence_shards/profile_peptide_evidence_[0-9]{3,}\\.tsv$"
+          }
+        },
+        "profile_peptide_evidence_shard_count": { "type": "integer", "minimum": 1 }
+      },
+      "dependentRequired": {
+        "profile_peptide_evidence_shards": ["profile_peptide_evidence_shard_count"],
+        "profile_peptide_evidence_shard_count": ["profile_peptide_evidence_shards"]
+      },
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "object",
+      "required": [
+        "profiles",
+        "network",
+        "network_nodes",
+        "differential_abundance",
+        "differential_profile",
+        "peptide_map",
+        "point_stats",
+        "peptide_evidence",
+        "sample_annotations"
+      ],
+      "properties": {
+        "profiles": { "const": true },
+        "network": { "type": "boolean" },
+        "network_nodes": { "type": "boolean" },
+        "differential_abundance": { "type": "boolean" },
+        "differential_profile": { "type": "boolean" },
+        "peptide_map": { "type": "boolean" },
+        "point_stats": { "type": "boolean" },
+        "peptide_evidence": { "type": "boolean" },
+        "sample_annotations": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "id_column": { "const": "Viewer_ID" },
+    "profile_columns": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[^|]+\\|[1-9][0-9]*$" }
+    },
+    "rows": {
+      "type": "object",
+      "required": ["profiles"],
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "omissions": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "checksums": {
+      "type": "object",
+      "minProperties": 2,
+      "additionalProperties": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+    },
+    "evidence_sharding": {
+      "type": ["object", "null"],
+      "required": ["algorithm", "key", "shard_count"],
+      "properties": {
+        "algorithm": { "const": "javascript-utf16-code-unit-sum-v1" },
+        "key": { "const": "profile_id" },
+        "shard_count": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "source_bundle_contract": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "dataset_mode": { "const": "network" } } },
+      "then": {
+        "properties": {
+          "presentation": {
+            "properties": {
+              "default_view": { "const": "network" },
+              "compatibility_entrypoint": { "const": "minimal_viewer" }
+            }
+          },
+          "files": { "required": ["network_edges"] },
+          "capabilities": {
+            "properties": { "network": { "const": true } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "dataset_mode": { "const": "quantitative" } } },
+      "then": {
+        "properties": {
+          "presentation": {
+            "properties": {
+              "default_view": { "const": "quantitative" },
+              "compatibility_entrypoint": { "const": "quant_viewer" }
+            }
+          },
+          "files": { "required": ["differential_abundance"] },
+          "capabilities": {
+            "properties": { "differential_abundance": { "const": true } }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["capabilities"],
+        "properties": {
+          "capabilities": {
+            "required": ["peptide_evidence"],
+            "properties": { "peptide_evidence": { "const": true } }
+          }
+        }
+      },
+      "then": {
+        "required": ["evidence_sharding"],
+        "properties": {
+          "files": {
+            "required": ["profile_peptide_evidence_shards", "profile_peptide_evidence_shard_count"]
+          },
+          "rows": {
+            "required": ["profile_peptide_evidence"],
+            "properties": {
+              "profile_peptide_evidence": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "evidence_sharding": { "type": "object" }
+        }
+      },
+      "else": {
+        "properties": {
+          "files": {
+            "not": {
+              "anyOf": [
+                { "required": ["profile_peptide_evidence_shards"] },
+                { "required": ["profile_peptide_evidence_shard_count"] }
+              ]
+            }
+          },
+          "rows": { "not": { "required": ["profile_peptide_evidence"] } },
+          "evidence_sharding": { "type": "null" }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

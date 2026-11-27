@@ -1,0 +1,76 @@
+{
+  "framework_version": "0.1.0",
+  "project_id": "ICP55_KO_complexome_showcase",
+  "release_status": "draft",
+  "experiments": [
+    {
+      "id": "NV000",
+      "modality": "bn_page_complexome",
+      "question": "complexome_profile",
+      "study_type": "reanalysis",
+      "acquisition_mode": "DDA",
+      "search_strategy": "FragPipe semi-specific strict trypsin and SILAC",
+      "biological_question": "How do mature and one-residue-longer N termini migrate in WT and ICP55-knockout mitochondria?",
+      "expected_measurements": 348,
+      "expected_figures": [
+        "HSPD1",
+        "UQCRC1",
+        "NDUFAF7",
+        "MTERF4"
+      ],
+      "figures_status": "included",
+      "figures_reason": "Four independently reproduced profile panels for the selected adjacent N termini.",
+      "report": "reports/NV000/analysis.qmd",
+      "analysis_config": "reports/NV000/analysis.yaml",
+      "required_object_roles": [
+        "source_metadata",
+        "download_manifest",
+        "download_code",
+        "analysis_code",
+        "analysis_config",
+        "report",
+        "result",
+        "figure",
+        "native_search_output",
+        "processed_input",
+        "raw_acquisition",
+        "fasta",
+        "search_settings",
+        "workflow"
+      ],
+      "starting_point": "raw_acquisitions",
+      "lineage_requirements": [
+        {
+          "output_role": "native_search_output",
+          "ancestor_roles": [
+            "raw_acquisition"
+          ],
+          "match": "all"
+        },
+        {
+          "output_role": "processed_input",
+          "ancestor_roles": [
+            "native_search_output"
+          ],
+          "match": "all"
+        },
+        {
+          "output_role": "result",
+          "ancestor_roles": [
+            "processed_input",
+            "native_search_output"
+          ],
+          "match": "any"
+        },
+        {
+          "output_role": "figure",
+          "ancestor_roles": [
+            "result"
+          ],
+          "match": "all"
+        }
+      ]
+    }
+  ],
+  "title": "Proteolysis and proteoform-aware complexome profiling pipeline - ICP55 KO complexome showcase"
+}

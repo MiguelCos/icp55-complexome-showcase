@@ -1,0 +1,15 @@
+{
+  "contract_version": "complexome-analysis-focus-v0.2",
+  "runnable": true,
+  "n_conditions": 2,
+  "min_replicates_per_condition": 2,
+  "focus": "quantitative",
+  "calibration_pass": "calibrated_final",
+  "apply_fraction_exclusions": true,
+  "ccprofiler_differential": true,
+  "manhattan_differential": true,
+  "empirical_network": true,
+  "network_profile_scope": "condition_mean_profiles",
+  "require_peptide_map": false,
+  "viewer_focus": "quantitative"
+}

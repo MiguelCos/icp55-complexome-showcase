@@ -1,0 +1,3 @@
+profile_id	profile_index	peptide_id	peptide_sequence	modified_sequence	ptm_annotation	raw_intensity	normalized_intensity	q_value
+P001-pf1	2	PEPTIDE-pS	PEPTIDE	PEP[Phospho (STY)]TIDE	Phospho S103	1500	15	0.001
+P001-pf2	2	PEPTIDE-2	SECONDPEP	SECONDPEP		900	10	0.002

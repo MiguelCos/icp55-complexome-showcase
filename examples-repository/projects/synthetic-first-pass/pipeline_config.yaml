@@ -1,0 +1,90 @@
+version: "v0.1"
+root_dir: "."
+
+project:
+  id: synthetic_first_pass
+  name: Synthetic Complexome First-Pass Example
+  species: synthetic
+  version: "v0.1.0"
+
+input:
+  mode: existing_pcp
+  files:
+    existing_pcp: data/input/existing_pcp.tsv
+    fasta: data/reference/proteins.fasta
+
+paths:
+  input_dir: data/input
+  output_dir: data/output
+  reports_dir: reports
+  prepared_dir: data/output/prepared_inputs
+  fraction_annotation: data/annotation/fraction_annotation.tsv
+  protein_annotation: data/annotation/protein_annotation.tsv
+  calibration_table: null
+  fasta_file: data/reference/proteins.fasta
+  existing_pcp: data/input/existing_pcp.tsv
+
+cache:
+  enabled: true
+  dir: cache_rds
+
+artifacts:
+  dir: rds
+
+existing_pcp:
+  protein_id_column: protein_id
+  peptide_id_column: peptide_id
+  filename_column: filename
+  intensity_column: intensity
+  peptide_sequence_column: peptide_sequence
+
+semi_specific_annotation:
+  enabled: false
+  allow_missing_terminer: true
+
+ptm_annotation:
+  enabled: false
+
+normalization:
+  enabled: false
+
+manual_fraction_filtering:
+  enabled: false
+  exclusions: []
+
+mw_calibration:
+  enabled: false
+  calibration_table: null
+  require_calibration_table: false
+  skip_mw_dependent_steps_without_calibration: true
+
+analysis_focus:
+  mode: auto
+  strict_minimum_inputs: true
+  calibration:
+    mode: auto
+  stage_routing:
+    enabled: true
+
+data_viewer:
+  enabled: true
+  output_dir: data/output/data_viewer
+  contract_version: complexome-viewer-v1
+  shard_count: 8
+  minimal:
+    enabled: true
+  quant:
+    enabled: true
+  extended:
+    enabled: false
+
+steps:
+  run:
+    - contracts
+    - analysis_decision
+    - annotation_qc
+    - prepare_data
+    - trace_processing
+    - terminal_exports
+    - data_viewer
+

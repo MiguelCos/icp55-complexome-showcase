@@ -1,0 +1,7 @@
+"relative_project_path"	"bytes"	"sha256"
+"data/nv000_summarized_peptide_quant_long.tsv"	"159778414"	"723d438cd68e531c33af0139ec02eb62de2e832cbf7af2b1ceed0c560af6670e"
+"data/fraction_annotation.tsv"	"19722"	"275ca3e674d488a693ed53d139de40a193656819f6905e388f036e3283ae15bf"
+"data/reference/UP000005640_9606_homo_sapiens_reference_2025_03.fasta"	"13688503"	"99adf87a7e8947df729373cb6cb0dbb6dfd24efbc093a67f883fb24a47f67530"
+"data/reference/human_UP000005640_uniprot_2025-08-13.tsv"	"11484379"	"a3799e2cf0fe51a9dcd59ea7fbf157c84561ff8d3f7f86461e6811259330812f"
+"data/calibration_standards.tsv"	"949"	"3b099d6b2a6500ed36dbcb0ad61f80f2fd5e573ac961d29c358684973127d937"
+"data/reference/nv000_icp55_mitochondrial_protein_inclusion.tsv"	"6652"	"71dd4fcec0287a5f9445bb6622d9468356633b9f259ceb06a6bbf508f29a449e"

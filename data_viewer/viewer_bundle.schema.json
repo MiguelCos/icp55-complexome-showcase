@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://complexome-viewer.local/schema/complexome-viewer-v1.json",
+  "title": "Complexome Viewer Bundle v1",
+  "type": "object",
+  "required": ["schema_version", "project", "presentation", "capabilities", "files", "sharding", "counts"],
+  "properties": {
+    "schema_version": { "const": "complexome-viewer-v1" },
+    "peptide_highlights": {
+      "type": "object",
+      "required": ["unimod_ids", "semi_specific"],
+      "properties": {
+        "unimod_ids": { "type": "array", "items": { "type": "string", "pattern": "^[1-9][0-9]*$" }, "uniqueItems": true },
+        "semi_specific": { "type": "boolean" }
+      }
+    },
+    "created_at": { "type": "string" },
+    "project": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "species": { "type": ["string", "null"] },
+        "version": { "type": ["string", "null"] },
+        "condition": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "presentation": {
+      "type": "object",
+      "required": ["dataset_mode", "default_view", "application_entrypoint"],
+      "properties": {
+        "dataset_mode": { "enum": ["calibration", "network", "quantitative"] },
+        "default_view": { "enum": ["calibration", "network", "quantitative"] },
+        "application_entrypoint": { "enum": ["minimal_viewer", "quant_viewer"] },
+        "entity_level": { "const": "protein" },
+        "profile_x_axis": {
+          "type": "object",
+          "required": ["display_direction", "source_coordinate", "derived_coordinate", "behavior_when_mw_unavailable", "mirror_profiles"],
+          "properties": {
+            "display_direction": { "const": "high_mw_left" },
+            "source_coordinate": { "const": "fraction_order" },
+            "derived_coordinate": { "const": "calibrated_mw_kda" },
+            "calibration_scope": { "const": "profile_column" },
+            "behavior_when_mw_unavailable": { "const": "increasing_fraction_left_to_right" },
+            "mirror_profiles": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "dataset_mode": { "const": "calibration" } } },
+          "then": {
+            "properties": {
+              "default_view": { "const": "calibration" },
+              "application_entrypoint": { "const": "minimal_viewer" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "dataset_mode": { "const": "network" } } },
+          "then": {
+            "properties": {
+              "default_view": { "const": "network" },
+              "application_entrypoint": { "const": "minimal_viewer" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "dataset_mode": { "const": "quantitative" } } },
+          "then": {
+            "properties": {
+              "default_view": { "const": "quantitative" },
+              "application_entrypoint": { "const": "quant_viewer" }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["profiles"],
+      "properties": {
+        "profiles": { "type": "boolean" },
+        "multi_condition_profiles": { "type": "boolean" },
+        "peptide_profiles": { "type": "boolean" },
+        "fraction_evidence": { "type": "boolean" },
+        "peptide_map": { "type": "boolean" },
+        "ptm_sites": { "type": "boolean" },
+        "network": { "type": "boolean" },
+        "called_features": { "type": "boolean" },
+        "condition_feature_calls": { "type": "boolean" },
+        "differential_results": { "type": "boolean" },
+        "cleavage_features": { "type": "boolean" },
+        "feature_inspection": { "type": "boolean" },
+        "candidate_complexes": { "type": "boolean" },
+        "expected_complexes": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "object",
+      "required": ["metadata", "fractions", "protein_index", "profile_shards"],
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "string" },
+          { "type": "null" },
+          {
+            "type": "object",
+            "required": ["path_template"],
+            "properties": {
+              "path_template": { "type": "string" },
+              "present_buckets": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+              "part_path_template": { "type": "string" },
+              "part_width": { "type": "integer", "minimum": 1 },
+              "part_counts": {
+                "type": "object",
+                "propertyNames": { "pattern": "^[0-9]+$" },
+                "additionalProperties": { "type": "integer", "minimum": 2 }
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    "sharding": {
+      "type": "object",
+      "required": ["algorithm", "bucket_count", "max_uncompressed_bytes"],
+      "properties": {
+        "algorithm": { "const": "utf8-sum-v1" },
+        "bucket_count": { "type": "integer", "minimum": 1 },
+        "max_uncompressed_bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "checksums": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+    },
+    "related_viewers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "href"],
+        "properties": {
+          "label": { "type": "string" },
+          "href": { "type": "string" },
+          "description": { "type": "string" },
+          "condition": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "presentation": {
+            "properties": { "dataset_mode": { "const": "network" } },
+            "required": ["dataset_mode"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "capabilities": {
+            "properties": { "network": { "const": true } },
+            "required": ["network"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "presentation": {
+            "properties": { "dataset_mode": { "const": "quantitative" } },
+            "required": ["dataset_mode"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "capabilities": {
+            "properties": { "differential_results": { "const": true } },
+            "required": ["differential_results"]
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title</title>
+<style>
+:root{color-scheme:light;color:#163036;background:#f8faf8;font:1rem/1.6 "Source Sans 3",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;border-top:6px solid #196760}main,footer{max-width:57rem;margin:auto;padding:2rem 1.25rem}
+h1,h2{color:#173e40;line-height:1.16}h1{font-family:"Source Sans 3",system-ui,sans-serif;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.035em;margin:.45em 0}
+p{max-width:48rem}a{color:#075f5c;text-underline-offset:.18em}a:focus-visible{outline:3px solid #cf7848;outline-offset:3px}
+nav{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin:1.4rem 0 2.7rem}.open{background:#145c58;color:white;padding:.65rem 1rem;border-radius:.35rem;font-weight:600;text-decoration:none}
+table{border-collapse:collapse;width:100%;background:white}th,td{padding:.7rem .65rem;text-align:left;border-bottom:1px solid #d5e1dd}th{font-weight:600;background:#e7eeeb}small{font-weight:normal;color:#45615e}.table{overflow-x:auto}footer{border-top:1px solid #cedbd6;font-size:.9rem;padding-top:1rem}footer a{margin-right:.9rem}
+</style></head><body><main>
+<h1>$title</h1>
+<p>Explore native migration and N-terminal processing across 904 mitochondrial proteins in human HEK293T cells. Four biological pairs compare wild-type cells with ICP55 knockout across 44 planned gel fractions per pair.</p>
+<nav><a class="open" href="quant_viewer/index.html">Explore all 904 proteins</a><a href="minimal_viewer/index.html">Open the minimal viewer</a></nav>
+<h2>Reported N-terminal pairs</h2>
+<p>Open a mature N terminus to see its measured peptide traces in individual lanes. The peptide map shows where the longer and mature forms start. The reference figure compares both peptide forms with independently quantified total protein.</p>
+<div class="table"><table><thead><tr><th>Protein</th><th>Longer / mature</th><th>Explore</th><th>Reference figure</th></tr></thead><tbody>
+$hits
+</tbody></table></div>
+<p>The interactive viewer uses the later NV000 cleavage analysis. The four reference figures reproduce the conventional R5 measurements. The Network tab shows conventional co-migration.</p>
+</main><footer><a href="https://github.com/MiguelCos/icp55-complexome-showcase">Source and reproduction instructions</a>
+<a href="https://www.ebi.ac.uk/pride/archive/projects/PXD068519">Public data · PXD068519</a>
+<a href="https://doi.org/10.1038/s41594-026-01876-7">Original study</a>
+<a href="https://github.com/MiguelCos/icp55-complexome-showcase/blob/main/examples/NV000/docs/attribution.md">Data attribution and licenses</a>
+</footer></body></html>

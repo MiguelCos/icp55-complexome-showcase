@@ -1,0 +1,37 @@
+{
+  "status": "failed",
+  "started_at": "2026-11-23T13:24:03.993+0100",
+  "finished_at": "2026-11-23T14:29:26.623+0100",
+  "commit": "c3144d9fb24ba5943731e3abf0b78186e6440d78",
+  "packages": {
+    "R": "4.4.3",
+    "CCprofiler": "0.99.1",
+    "TermineR": "1.4.3",
+    "data.table": "1.17.0",
+    "yaml": "2.3.9",
+    "jsonlite": "1.8.8",
+    "arrow": "18.1.0.1",
+    "Biostrings": "2.72.1",
+    "AnnotationDbi": "1.66.0",
+    "GOSemSim": "2.30.2",
+    "OmaDB": "2.20.0"
+  },
+  "submitted_config_sha256": "4305ce51a94fc626990214378228581954a54caf711762f9aee32b9f86dc2d6b",
+  "completed_stages": [
+    "contracts",
+    "analysis_decision",
+    "annotation_qc",
+    "prepare_data",
+    "apply_fraction_exclusions",
+    "cross_run_normalization",
+    "trace_processing",
+    "proteoform_calling",
+    "differential_abundance",
+    "interaction_scoring",
+    "terminal_exports"
+  ],
+  "initial_viewer_bootstrap_bytes": 10759747,
+  "display_edge_limit_original": 5500,
+  "display_edge_limit_r5v1": 4000,
+  "r5v1_bootstrap_bytes": 9833692
+}

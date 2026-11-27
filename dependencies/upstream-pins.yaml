@@ -1,0 +1,17 @@
+product_version: "0.1.0"
+r_version: "4.4.3"
+bioconductor_version: "3.19"
+renv_version: "1.1.5"
+
+github:
+  CCprofiler:
+    repository: CCprofiler/CCprofiler
+    branch_context: proteoformLocationMapping
+    sha: 31a304359f425f0d947827cea2a510ead7e18150
+  TermineR:
+    repository: MiguelCos/TermineR
+    branch_context: main
+    version: "1.4.3"
+    license: GPL-3.0-only
+    sha: ab2f5724137491d9af605678d4c3b94940b783a9
+

@@ -1,0 +1,17 @@
+{
+  "source": "Original NV000 FragPipe psm.tsv",
+  "peptide": "NHEEEMK",
+  "spectrum_file": "interact-Q25070-23-144-01.pep.xml",
+  "original_psms": 3,
+  "expected_source": "R5 long-table checkpoint",
+  "matched_summaries": [
+    {
+      "nterm_modif_peptide": "n_NHEEEMK",
+      "nterm_modif": "n",
+      "peptide": "NHEEEMK",
+      "protein": "P13645",
+      "sample_name": "ICP55_Rep_1_Frac1_Light",
+      "intensity": "6817093"
+    }
+  ]
+}

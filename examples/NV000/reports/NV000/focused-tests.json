@@ -1,0 +1,33 @@
+{
+  "smoke_test_cleavage_native_stage.R": {
+    "exit_code": 0,
+    "message": "Passed optional native stage, both cleavage orientations, chemistry and pairing."
+  },
+  "smoke_test_cleavage_single_condition.R": {
+    "exit_code": 0,
+    "message": "Passed single-condition native evidence, measured profile peaks, optional sources and configured Arg admission."
+  },
+  "smoke_test_peptide_ptm_policy.R": {
+    "exit_code": 0,
+    "message": "PASS: engine-specific PTM identification, interest, pooling, localization, lane separation and paired evidence."
+  },
+  "smoke_test_differential_design_binding.R": {
+    "exit_code": 0,
+    "message": "Differential tests use the submitted design and preserve project overrides"
+  },
+  "independent NV000 benchmark": {
+    "exit_code": 0,
+    "message": "Published sites: 107 ; mature WT peak: 40"
+  },
+  "smoke_test_data_viewer.R": {
+    "exit_code": 0,
+    "message": "data_viewer smoke test passed",
+    "upstream_exit_code": 1,
+    "upstream_failure": "On this Windows locale the R smoke test read UTF-8 JavaScript as the system encoding and failed at V8 evaluation. The public test reads the two JavaScript sources explicitly as UTF-8.",
+    "test_updates": "Read the two UTF-8 JavaScript sources explicitly and check the current conventional-edge label at the same two count thresholds."
+  },
+  "smoke_test_calibrated_second_pass_execution.R": {
+    "exit_code": 0,
+    "message": "calibrated_second_pass_execution_smoke_ok"
+  }
+}

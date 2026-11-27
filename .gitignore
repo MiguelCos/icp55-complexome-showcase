@@ -1,0 +1,83 @@
+# Private validation projects and unpublished integration evidence.
+# Public releases use `examples-repository/` and `tests/fixtures/` instead.
+/test_project_folders/
+
+# Local-only web-application transfer handoffs and dataset-specific helpers.
+/docs/follow_up/
+/docs/work_reports/
+/scripts/augment_ws001_combined_viewer_evidence.R
+/scripts/augment_ws001_combined_viewer_evidence_now.R
+/scripts/collect_ws001_container_test_outputs.ps1
+/scripts/create_viewer_webapp_handoff_artifact.R
+/scripts/create_viewer_webapp_transfer_manifest.R
+/scripts/stage_package_check.ps1
+/scripts/stage_ws001_container_test.ps1
+
+# One-off diagnostics and exploratory tests are not release tests.
+/tests/diagnose_*.R
+/tests/ptm_data_frame_structure_exploration.R
+/tests/integration_test_data_viewer_projects.R
+
+# Raw search inputs and generated pipeline outputs
+test_project_folders/**/data/input/
+test_project_folders/**/data/output/
+test_project_folders/**/data/annotation/
+test_project_folders/**/rds/
+test_project_folders/**/cache_rds/
+test_project_folders/**/reports/
+
+# Generated analysis-focus reports. Contract fixtures under tests/ remain
+# versioned; a project's resolved report records local execution state.
+/main/reports/analysis_focus_contract.json
+/main/reports/*.tsv
+
+# Reference data and external code snapshots; keep project qmds_n_scripts tracked explicitly.
+reference_data_and_code/**/project_data/
+reference_data_and_code/ccprofiler_code_base/
+reference_data_and_code/support_scripts/
+
+# Common generated analysis artifacts and large tabular/binary data
+main/data/
+*.pdf
+*.rds
+*.rda
+*.RData
+*.parquet
+*.tsv.gz
+*.csv.gz
+*.mzML
+*.mzXML
+*.raw
+*.d/
+*.pep.xml
+*.prot.xml
+*.speclib
+
+# Quarto/R generated outputs
+.r-local/
+*_files/
+*_cache/
+.quarto/
+.Rproj.user/
+.Rhistory
+.RData
+
+# OS/editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local scratch files from interactive analysis and release work.
+/debug.log
+/2)
+
+# No package manifest currently owns this local npm lockfile.
+/package-lock.json
+
+# ICP55 KO reproduction inputs and fresh outputs
+!examples/NV000/data/NV000/r5-inputs/*.tsv.gz
+!examples/NV000/data/NV000/r5-inputs/reference/*.tsv.gz
+/reproduction/
+/work/
+/NormalizedSD.pdf
+__pycache__/

@@ -1,0 +1,784 @@
+{
+  "$schema": "./portal_data_dictionary.schema.json",
+  "$id": "https://complexome.dev/schema/portal-data-dictionary/1.0.0",
+  "dictionary_version": "1.0.0",
+  "contract_version": "1.0",
+  "manifest_schema": "../portal_bundle.schema.json",
+  "description": "Canonical machine-readable field and relationship dictionary for complexome portal transfer contract 1.0. Required means that the field or column must be present; nullable controls whether its serialized value may be the empty TSV field or JSON null.",
+  "dataset_modes": ["network", "quantitative"],
+  "serialization": {
+    "encoding": "UTF-8",
+    "byte_order_mark": false,
+    "column_delimiter": "U+0009",
+    "record_delimiter": "U+000A",
+    "header_rows": 1,
+    "decimal_separator": ".",
+    "thousands_separator": null,
+    "boolean_values": {
+      "true": "true",
+      "false": "false"
+    },
+    "missing_value": "",
+    "forbidden_field_characters": ["U+0009", "U+000A", "U+000D"]
+  },
+  "artifacts": {
+    "metadata": {
+      "format": "json",
+      "path": "metadata.json",
+      "manifest_file_key": "metadata",
+      "manifest_row_key": null,
+      "presence": {
+        "always": true,
+        "required_modes": ["network", "quantitative"],
+        "capability": null
+      },
+      "row_cardinality": {
+        "unit": "documents",
+        "minimum_when_present": 1,
+        "maximum_when_present": 1,
+        "manifest_count_source": null
+      },
+      "description": "Dataset identity, profile-axis calibration, sample structure, and quantitative-analysis semantics.",
+      "fields": {
+        "MAINTITLE": { "type": "string", "nullable": false, "required": true },
+        "SHORT": { "type": "string", "nullable": false, "required": true },
+        "COMMENTS": { "type": "string", "nullable": false, "required": true },
+        "LEGEND": { "type": "string", "nullable": false, "required": true },
+        "VERSION": { "type": "string", "nullable": false, "required": true },
+        "SPECIES": { "type": "string", "nullable": false, "required": true },
+        "TAXONOMY_ID": { "type": "integer", "nullable": false, "required": true, "minimum": 1 },
+        "PIPELINE": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "SOURCE_LEVEL": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "ID_COLUMN": { "type": "string", "nullable": false, "required": true, "fixed_value": "Viewer_ID" },
+        "FEATURE_TYPE_COLUMN": { "type": "string", "nullable": false, "required": true, "fixed_value": "feature_type" },
+        "PROFILE_COLUMN_PATTERN": { "type": "string", "nullable": false, "required": true, "fixed_value": "^[^|]+\\|[1-9][0-9]*$" },
+        "MW": {
+          "type": "array",
+          "nullable": false,
+          "required": true,
+          "min_items": 1,
+          "items": { "type": "number", "nullable": false, "required": true }
+        },
+        "dataset_mode": {
+          "type": "string",
+          "nullable": false,
+          "required": true,
+          "allowed_values": ["network", "quantitative"]
+        },
+        "samples": {
+          "type": "array",
+          "nullable": false,
+          "required": true,
+          "min_items": 0,
+          "items": {
+            "type": "object",
+            "nullable": false,
+            "required": true,
+            "fields": {
+              "sample_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+              "condition": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+              "replicate": { "type": "integer", "nullable": false, "required": true, "minimum": 1 },
+              "profile_prefix": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+              "batch": { "type": "string", "nullable": true, "required": false }
+            }
+          }
+        },
+        "quantitative_analysis": {
+          "type": "object",
+          "nullable": false,
+          "required": false,
+          "required_modes": ["quantitative"],
+          "fields": {
+            "abundance_measure": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+            "normalization": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+            "missing_value_policy": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+            "statistical_methods": {
+              "type": "array",
+              "nullable": false,
+              "required": true,
+              "min_items": 1,
+              "unique_items": true,
+              "items": { "type": "string", "nullable": false, "required": true, "min_length": 1 }
+            },
+            "multiple_testing_method": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+            "significance_defaults": {
+              "type": "object",
+              "nullable": false,
+              "required": true,
+              "fields": {
+                "adjusted_p_value": { "type": "number", "nullable": false, "required": true, "minimum": 0, "maximum": 1 },
+                "absolute_log2_fold_change": { "type": "number", "nullable": false, "required": true, "minimum": 0 }
+              }
+            },
+            "contrasts": {
+              "type": "array",
+              "nullable": false,
+              "required": true,
+              "min_items": 1,
+              "items": {
+                "type": "object",
+                "nullable": false,
+                "required": true,
+                "fields": {
+                  "contrast_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+                  "numerator": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+                  "denominator": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+                  "label": { "type": "string", "nullable": false, "required": true, "min_length": 1 }
+                }
+              }
+            }
+          }
+        },
+        "software_versions": { "type": "object", "nullable": true, "required": false, "fields": {} },
+        "configuration_hash": { "type": "string", "nullable": true, "required": false },
+        "source_checksums": { "type": "object", "nullable": true, "required": false, "fields": {} },
+        "created_at": { "type": "string", "nullable": true, "required": false, "format": "date-time" },
+        "modified_sequence_notation": { "type": "string", "nullable": true, "required": false },
+        "edge_capping": { "type": "string", "nullable": true, "required": false }
+      }
+    },
+    "profiles": {
+      "format": "tsv",
+      "path": "profiles.tsv",
+      "manifest_file_key": "profiles",
+      "manifest_row_key": "profiles",
+      "presence": {
+        "always": true,
+        "required_modes": ["network", "quantitative"],
+        "capability": "profiles"
+      },
+      "row_cardinality": {
+        "unit": "rows",
+        "minimum_when_present": 1,
+        "manifest_count_source": "viewer_manifest.rows.profiles"
+      },
+      "description": "Canonical feature table and wide non-negative profile matrix.",
+      "columns": {
+        "feature_type": { "type": "string", "nullable": false, "required": true, "allowed_values": ["protein", "proteoform", "peptide"] },
+        "Viewer_ID": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "entity_id": { "type": "string", "nullable": true, "required": false },
+        "Accession": { "type": "string", "nullable": true, "required": false },
+        "Uniprot_ID": { "type": "string", "nullable": true, "required": false },
+        "Gene": { "type": "string", "nullable": true, "required": false },
+        "Protein name": { "type": "string", "nullable": true, "required": false },
+        "Pred. Protein MW [kDa]": { "type": "number", "nullable": true, "required": false, "minimum": 0 },
+        "protein_id": { "type": "string", "nullable": true, "required": false },
+        "proteoform_id": { "type": "string", "nullable": true, "required": false },
+        "peptide_id": { "type": "string", "nullable": true, "required": false }
+      },
+      "dynamic_columns": [
+        {
+          "source": "viewer_manifest.profile_columns",
+          "name_pattern": "^[^|]+\\|[1-9][0-9]*$",
+          "min_occurs": 1,
+          "type": "number",
+          "nullable": true,
+          "required": true,
+          "minimum": 0,
+          "description": "Normalized feature abundance for the named sample/fraction. Negative values require a future contract revision because contract 1.0 validation is non-negative."
+        }
+      ],
+      "primary_key": ["Viewer_ID"],
+      "unique_keys": [],
+      "foreign_keys": [],
+      "additional_columns": true
+    },
+    "network_edges": {
+      "format": "tsv",
+      "path": "network_edges.tsv",
+      "manifest_file_key": "network_edges",
+      "manifest_row_key": "network_edges",
+      "presence": {
+        "always": false,
+        "required_modes": ["network"],
+        "capability": "network"
+      },
+      "row_cardinality": {
+        "unit": "rows",
+        "minimum_when_present": 1,
+        "manifest_count_source": "viewer_manifest.rows.network_edges"
+      },
+      "description": "Normalized, deterministic interaction network edge list.",
+      "columns": {
+        "edge_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "source": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "target": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "score": { "type": "number", "nullable": false, "required": true, "minimum": 0, "maximum": 1 },
+        "condition": { "type": "string", "nullable": true, "required": false },
+        "source_edge_id": { "type": "string", "nullable": true, "required": false },
+        "source_protein": { "type": "string", "nullable": true, "required": false },
+        "target_protein": { "type": "string", "nullable": true, "required": false },
+        "source_gene": { "type": "string", "nullable": true, "required": false },
+        "target_gene": { "type": "string", "nullable": true, "required": false },
+        "source_feature_id": { "type": "string", "nullable": true, "required": false },
+        "target_feature_id": { "type": "string", "nullable": true, "required": false },
+        "source_node_class": { "type": "string", "nullable": true, "required": false },
+        "target_node_class": { "type": "string", "nullable": true, "required": false },
+        "qvalue": { "type": "number", "nullable": true, "required": false, "minimum": 0, "maximum": 1 },
+        "edge_resolution_class": { "type": "string", "nullable": true, "required": false },
+        "complex_id": { "type": "string", "nullable": true, "required": false },
+        "apex": { "type": "number", "nullable": true, "required": false },
+        "apex_mw": { "type": "number", "nullable": true, "required": false, "minimum": 0 },
+        "complex_calling_mode": { "type": "string", "nullable": true, "required": false },
+        "edge_feature_type": { "type": "string", "nullable": true, "required": false }
+      },
+      "primary_key": ["edge_id"],
+      "unique_keys": [],
+      "foreign_keys": [
+        {
+          "columns": ["source"],
+          "references": { "artifact": "network_nodes", "columns": ["node_id"] },
+          "match": "when_target_present",
+          "level": "must",
+          "description": "Every source endpoint resolves when network_nodes.tsv is present."
+        },
+        {
+          "columns": ["target"],
+          "references": { "artifact": "network_nodes", "columns": ["node_id"] },
+          "match": "when_target_present",
+          "level": "must",
+          "description": "Every target endpoint resolves when network_nodes.tsv is present."
+        }
+      ],
+      "additional_columns": true
+    },
+    "network_nodes": {
+      "format": "tsv",
+      "path": "network_nodes.tsv",
+      "manifest_file_key": "network_nodes",
+      "manifest_row_key": "network_nodes",
+      "presence": {
+        "always": false,
+        "required_modes": [],
+        "capability": "network_nodes"
+      },
+      "row_cardinality": {
+        "unit": "rows",
+        "minimum_when_present": 1,
+        "manifest_count_source": "viewer_manifest.rows.network_nodes"
+      },
+      "description": "Optional rich labels and feature counts for network endpoints.",
+      "columns": {
+        "protein_id": { "type": "string", "nullable": true, "required": true },
+        "node_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "gene_name": { "type": "string", "nullable": true, "required": true },
+        "node_feature_type": { "type": "string", "nullable": true, "required": true, "description": "Recommended semantic classes are protein, proteoform, or shared; legacy implementation-specific subclasses remain permitted in contract 1.0." },
+        "degree": { "type": "integer", "nullable": false, "required": true, "minimum": 0 },
+        "n_called_features": { "type": "integer", "nullable": false, "required": true, "minimum": 0 },
+        "n_protein_features": { "type": "integer", "nullable": false, "required": true, "minimum": 0 },
+        "n_proteoform_features": { "type": "integer", "nullable": false, "required": true, "minimum": 0 },
+        "label": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "condition": { "type": "string", "nullable": true, "required": false }
+      },
+      "primary_key": ["node_id"],
+      "unique_keys": [],
+      "foreign_keys": [],
+      "additional_columns": true
+    },
+    "differential_abundance": {
+      "format": "tsv",
+      "path": "differential_abundance.tsv",
+      "manifest_file_key": "differential_abundance",
+      "manifest_row_key": "differential_abundance",
+      "presence": {
+        "always": false,
+        "required_modes": ["quantitative"],
+        "capability": "differential_abundance"
+      },
+      "row_cardinality": {
+        "unit": "rows",
+        "minimum_when_present": 1,
+        "manifest_count_source": "viewer_manifest.rows.differential_abundance"
+      },
+      "description": "Long-format abundance tests; profile-shape tests are excluded.",
+      "columns": {
+        "result_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "analysis_unit_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "profile_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "contrast_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "log2_fold_change": { "type": "number", "nullable": true, "required": true },
+        "p_value": { "type": "number", "nullable": true, "required": true, "minimum": 0, "maximum": 1 },
+        "adjusted_p_value": { "type": "number", "nullable": true, "required": true, "minimum": 0, "maximum": 1 },
+        "feature_type": { "type": "string", "nullable": true, "required": false, "allowed_values": ["protein", "proteoform", "peptide"] },
+        "protein_id": { "type": "string", "nullable": true, "required": false },
+        "proteoform_id": { "type": "string", "nullable": true, "required": false },
+        "gene_name": { "type": "string", "nullable": true, "required": false },
+        "method": { "type": "string", "nullable": true, "required": false },
+        "apex": { "type": "number", "nullable": true, "required": false },
+        "effect_name": { "type": "string", "nullable": true, "required": false },
+        "effect_value": { "type": "number", "nullable": true, "required": false },
+        "condition_numerator": { "type": "string", "nullable": true, "required": false },
+        "condition_denominator": { "type": "string", "nullable": true, "required": false },
+        "mean_numerator": { "type": "number", "nullable": true, "required": false },
+        "mean_denominator": { "type": "number", "nullable": true, "required": false },
+        "n_numerator": { "type": "integer", "nullable": true, "required": false, "minimum": 0 },
+        "n_denominator": { "type": "integer", "nullable": true, "required": false, "minimum": 0 },
+        "standard_error": { "type": "number", "nullable": true, "required": false, "minimum": 0 },
+        "statistic": { "type": "number", "nullable": true, "required": false },
+        "degrees_of_freedom": { "type": "number", "nullable": true, "required": false, "minimum": 0 },
+        "q_value": { "type": "number", "nullable": true, "required": false, "minimum": 0, "maximum": 1 },
+        "significant": { "type": "boolean", "nullable": false, "required": false },
+        "direction": { "type": "string", "nullable": false, "required": false, "allowed_values": ["up", "down", "not_significant", "not_tested"] },
+        "analysis_status": { "type": "string", "nullable": true, "required": false },
+        "is_exploratory": { "type": "boolean", "nullable": false, "required": false }
+      },
+      "primary_key": ["result_id"],
+      "unique_keys": [["analysis_unit_id", "contrast_id"]],
+      "foreign_keys": [
+        {
+          "columns": ["profile_id"],
+          "references": { "artifact": "profiles", "columns": ["Viewer_ID"] },
+          "match": "all",
+          "level": "must",
+          "description": "Every differential result resolves to an exported feature."
+        },
+        {
+          "columns": ["contrast_id"],
+          "references": { "artifact": "metadata", "columns": ["quantitative_analysis.contrasts[].contrast_id"] },
+          "match": "all",
+          "level": "must",
+          "description": "Every contrast is declared in quantitative metadata."
+        }
+      ],
+      "additional_columns": true
+    },
+    "profile_differential": {
+      "format": "tsv",
+      "path": "profile_differential.tsv",
+      "manifest_file_key": "profile_differential",
+      "manifest_row_key": "profile_differential",
+      "presence": {
+        "always": false,
+        "required_modes": [],
+        "capability": "differential_profile"
+      },
+      "row_cardinality": {
+        "unit": "rows",
+        "minimum_when_present": 1,
+        "manifest_count_source": "viewer_manifest.rows.profile_differential"
+      },
+      "description": "Long-format exploratory profile-shape tests that do not represent abundance fold changes.",
+      "columns": {
+        "result_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "analysis_unit_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "profile_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "contrast_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "method": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "p_value": { "type": "number", "nullable": true, "required": true, "minimum": 0, "maximum": 1 },
+        "adjusted_p_value": { "type": "number", "nullable": true, "required": true, "minimum": 0, "maximum": 1 },
+        "feature_type": { "type": "string", "nullable": true, "required": false, "allowed_values": ["protein", "proteoform", "peptide"] },
+        "protein_id": { "type": "string", "nullable": true, "required": false },
+        "apex": { "type": "number", "nullable": true, "required": false },
+        "effect_name": { "type": "string", "nullable": true, "required": false },
+        "effect_value": { "type": "number", "nullable": true, "required": false },
+        "q_value": { "type": "number", "nullable": true, "required": false, "minimum": 0, "maximum": 1 },
+        "mean_between": { "type": "number", "nullable": true, "required": false, "minimum": 0 },
+        "mean_within": { "type": "number", "nullable": true, "required": false, "minimum": 0 },
+        "distance_delta": { "type": "number", "nullable": true, "required": false },
+        "distance_ratio": { "type": "number", "nullable": true, "required": false, "minimum": 0 },
+        "log2_distance_ratio": { "type": "number", "nullable": true, "required": false },
+        "analysis_status": { "type": "string", "nullable": true, "required": false },
+        "is_exploratory": { "type": "boolean", "nullable": false, "required": false }
+      },
+      "primary_key": ["result_id"],
+      "unique_keys": [["analysis_unit_id", "contrast_id"]],
+      "foreign_keys": [
+        {
+          "columns": ["profile_id"],
+          "references": { "artifact": "profiles", "columns": ["Viewer_ID"] },
+          "match": "all",
+          "level": "must",
+          "description": "Every profile-shape result resolves to an exported feature."
+        },
+        {
+          "columns": ["contrast_id"],
+          "references": { "artifact": "metadata", "columns": ["quantitative_analysis.contrasts[].contrast_id"] },
+          "match": "all",
+          "level": "must",
+          "description": "Every contrast is declared in quantitative metadata."
+        }
+      ],
+      "additional_columns": true
+    },
+    "peptide_map": {
+      "format": "tsv",
+      "path": "peptide_map.tsv",
+      "manifest_file_key": "peptide_map",
+      "manifest_row_key": "peptide_map",
+      "presence": {
+        "always": false,
+        "required_modes": [],
+        "capability": "peptide_map"
+      },
+      "row_cardinality": {
+        "unit": "rows",
+        "minimum_when_present": 1,
+        "manifest_count_source": "viewer_manifest.rows.peptide_map"
+      },
+      "description": "Peptide sequence coordinates, proteoform assignments, processing features, and PTM annotations.",
+      "columns": {
+        "protein_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "peptide_sequence": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "start": { "type": "integer", "nullable": false, "required": true, "minimum": 1 },
+        "end": { "type": "integer", "nullable": false, "required": true, "minimum": 1 },
+        "modified_sequence": { "type": "string", "nullable": true, "required": true },
+        "peptide_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "proteoform_id": { "type": "string", "nullable": true, "required": true },
+        "protein_length": { "type": "integer", "nullable": false, "required": true, "minimum": 1 },
+        "peptide_feature_id": { "type": "string", "nullable": true, "required": false },
+        "gene_name": { "type": "string", "nullable": true, "required": false },
+        "protein_name": { "type": "string", "nullable": true, "required": false },
+        "proteoform_label": { "type": "string", "nullable": true, "required": false },
+        "protein_sequence": { "type": "string", "nullable": true, "required": false },
+        "cleavage_specificity_class": { "type": "string", "nullable": true, "required": false },
+        "is_semi_specific": { "type": "boolean", "nullable": true, "required": false },
+        "semi_specific_side": { "type": "string", "nullable": true, "required": false },
+        "n_terminal_feature": { "type": "string", "nullable": true, "required": false },
+        "modification_class": { "type": "string", "nullable": true, "required": false },
+        "terminer_feature_type": { "type": "string", "nullable": true, "required": false },
+        "identified_ptm_summary": { "type": "string", "nullable": true, "required": false },
+        "identified_ptm_class": { "type": "string", "nullable": true, "required": false },
+        "has_identified_ptm": { "type": "boolean", "nullable": true, "required": false },
+        "overlaps_uniprot_processing_feature": { "type": "boolean", "nullable": true, "required": false },
+        "overlapping_processing_features": { "type": "string", "nullable": true, "required": false },
+        "contains_uniprot_modification_site": { "type": "boolean", "nullable": true, "required": false },
+        "contained_uniprot_modification_sites": { "type": "string", "nullable": true, "required": false },
+        "reference_uniprot_modification_sites": { "type": "string", "nullable": true, "required": false },
+        "reference_uniprot_modification_classes": { "type": "string", "nullable": true, "required": false },
+        "terminer_formylation_context": { "type": "string", "nullable": true, "required": false },
+        "annotation_warnings": { "type": "string", "nullable": true, "required": false },
+        "condition": { "type": "string", "nullable": true, "required": false },
+        "entity_key": { "type": "string", "nullable": true, "required": false }
+      },
+      "primary_key": null,
+      "unique_keys": [],
+      "foreign_keys": [
+        {
+          "columns": ["protein_id"],
+          "references": { "artifact": "profiles", "columns": ["protein_id"] },
+          "match": "all",
+          "level": "must",
+          "description": "Every peptide-map protein resolves to at least one exported profile row."
+        },
+        {
+          "columns": ["proteoform_id"],
+          "references": { "artifact": "profiles", "columns": ["proteoform_id"] },
+          "match": "all_nonempty",
+          "level": "should",
+          "description": "Non-empty proteoform assignments should resolve to exported proteoform profiles."
+        }
+      ],
+      "additional_columns": true
+    },
+    "profile_point_stats": {
+      "format": "tsv",
+      "path": "profile_point_stats.tsv",
+      "manifest_file_key": "profile_point_stats",
+      "manifest_row_key": "profile_point_stats",
+      "presence": {
+        "always": false,
+        "required_modes": [],
+        "capability": "point_stats"
+      },
+      "row_cardinality": {
+        "unit": "rows",
+        "minimum_when_present": 1,
+        "manifest_count_source": "viewer_manifest.rows.profile_point_stats"
+      },
+      "description": "Final profile value plus raw and normalized peptide-evidence aggregates supporting one feature/profile-column point.",
+      "columns": {
+        "profile_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "profile_col": { "type": "string", "nullable": false, "required": true, "pattern": "^[^|]+\\|[1-9][0-9]*$" },
+        "n_identified_peptides": { "type": "integer", "nullable": false, "required": true, "minimum": 0 },
+        "raw_intensity": { "type": "number", "nullable": true, "required": true, "minimum": 0 },
+        "normalized_intensity": { "type": "number", "nullable": true, "required": true, "minimum": 0, "description": "Normalized peptide-evidence aggregate before downstream representative/top-N trace selection; it may differ from the final profile value." },
+        "profile_intensity": { "type": "number", "nullable": true, "required": true, "minimum": 0, "description": "Exact final value exported in profiles.tsv at the same Viewer_ID and profile column." }
+      },
+      "primary_key": ["profile_id", "profile_col"],
+      "unique_keys": [],
+      "foreign_keys": [
+        {
+          "columns": ["profile_id"],
+          "references": { "artifact": "profiles", "columns": ["Viewer_ID"] },
+          "match": "all",
+          "level": "must",
+          "description": "Every point-stat row resolves to an exported feature."
+        },
+        {
+          "columns": ["profile_col"],
+          "references": { "artifact": "profiles", "columns": ["@dynamic_profile_columns"] },
+          "match": "all",
+          "level": "must",
+          "description": "Every profile_col equals a dynamic profiles.tsv header."
+        }
+      ],
+      "additional_columns": true
+    },
+    "sample_annotations": {
+      "format": "tsv",
+      "path": "sample_annotations.tsv",
+      "manifest_file_key": "sample_annotations",
+      "manifest_row_key": "sample_annotations",
+      "presence": {
+        "always": false,
+        "required_modes": [],
+        "capability": "sample_annotations"
+      },
+      "row_cardinality": {
+        "unit": "rows",
+        "minimum_when_present": 1,
+        "manifest_count_source": "viewer_manifest.rows.sample_annotations"
+      },
+      "description": "Tabular sample, condition, replicate, and profile-prefix annotations.",
+      "columns": {
+        "sample_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "profile_prefix": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "condition": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "replicate": { "type": "integer", "nullable": false, "required": true, "minimum": 1 },
+        "batch": { "type": "string", "nullable": true, "required": false },
+        "biological_replicate": { "type": "string", "nullable": true, "required": false },
+        "technical_replicate": { "type": "string", "nullable": true, "required": false },
+        "fraction_count": { "type": "integer", "nullable": true, "required": false, "minimum": 1 },
+        "organism": { "type": "string", "nullable": true, "required": false },
+        "notes": { "type": "string", "nullable": true, "required": false }
+      },
+      "primary_key": ["profile_prefix"],
+      "unique_keys": [],
+      "foreign_keys": [
+        {
+          "columns": ["profile_prefix"],
+          "references": { "artifact": "profiles", "columns": ["@dynamic_profile_columns"] },
+          "match": "prefix",
+          "level": "must",
+          "description": "Each prefix matches one or more profile headers before the final vertical bar."
+        }
+      ],
+      "additional_columns": true
+    },
+    "profile_peptide_evidence": {
+      "format": "tsv_shards",
+      "path_pattern": "^profile_peptide_evidence_shards/profile_peptide_evidence_[0-9]{3,}\\.tsv$",
+      "manifest_file_key": "profile_peptide_evidence_shards",
+      "manifest_row_key": "profile_peptide_evidence",
+      "presence": {
+        "always": false,
+        "required_modes": [],
+        "capability": "peptide_evidence"
+      },
+      "row_cardinality": {
+        "unit": "rows_per_shard",
+        "minimum_when_present": 1,
+        "aggregate_minimum_when_present": 1,
+        "manifest_count_source": "viewer_manifest.rows.profile_peptide_evidence"
+      },
+      "description": "Sharded peptide-level evidence supporting a selected feature and one-based profile-column position.",
+      "columns": {
+        "profile_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "profile_index": { "type": "integer", "nullable": false, "required": true, "minimum": 1 },
+        "peptide_id": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "peptide_sequence": { "type": "string", "nullable": false, "required": true, "min_length": 1 },
+        "modified_sequence": { "type": "string", "nullable": true, "required": true },
+        "raw_intensity": { "type": "number", "nullable": true, "required": true, "minimum": 0 },
+        "normalized_intensity": { "type": "number", "nullable": true, "required": true, "minimum": 0 },
+        "q_value": { "type": "number", "nullable": true, "required": true, "minimum": 0, "maximum": 1 },
+        "charge": { "type": "integer", "nullable": true, "required": false, "minimum": 1 },
+        "run_id": { "type": "string", "nullable": true, "required": false },
+        "pep": { "type": "number", "nullable": true, "required": false, "minimum": 0, "maximum": 1 },
+        "source_engine_id": { "type": "string", "nullable": true, "required": false }
+      },
+      "primary_key": null,
+      "unique_keys": [],
+      "foreign_keys": [
+        {
+          "columns": ["profile_id"],
+          "references": { "artifact": "profiles", "columns": ["Viewer_ID"] },
+          "match": "all",
+          "level": "must",
+          "description": "Every evidence row resolves to an exported feature."
+        }
+      ],
+      "additional_columns": true,
+      "sharding": {
+        "algorithm": "javascript-utf16-code-unit-sum-v1",
+        "key_column": "profile_id",
+        "bucket_range": "0..shard_count-1",
+        "empty_buckets": "omitted"
+      }
+    }
+  },
+  "cross_artifact_rules": [
+    {
+      "rule_id": "manifest_id_column",
+      "level": "must",
+      "kind": "values_equal",
+      "artifacts": ["metadata", "profiles"],
+      "description": "metadata.ID_COLUMN and viewer_manifest.id_column both equal the profiles.tsv canonical identifier column Viewer_ID.",
+      "parameters": {
+        "left": "metadata.ID_COLUMN",
+        "right": "viewer_manifest.id_column",
+        "expected": "Viewer_ID"
+      }
+    },
+    {
+      "rule_id": "dataset_mode_agreement",
+      "level": "must",
+      "kind": "values_equal",
+      "artifacts": ["metadata"],
+      "description": "metadata.dataset_mode equals viewer_manifest.dataset_mode and viewer_manifest.presentation.default_view.",
+      "parameters": {
+        "values": ["metadata.dataset_mode", "viewer_manifest.dataset_mode", "viewer_manifest.presentation.default_view"]
+      }
+    },
+    {
+      "rule_id": "profile_headers_manifest_order",
+      "level": "must",
+      "kind": "ordered_headers_equal",
+      "artifacts": ["profiles"],
+      "description": "The dynamic profile columns occur in exactly the order declared by viewer_manifest.profile_columns.",
+      "parameters": {
+        "headers": "profiles.@dynamic_profile_columns",
+        "declaration": "viewer_manifest.profile_columns"
+      }
+    },
+    {
+      "rule_id": "molecular_weight_axis_length",
+      "level": "must",
+      "kind": "array_length_equals_column_count",
+      "artifacts": ["metadata", "profiles"],
+      "description": "metadata.MW has one finite value for each dynamic profile column, in the same order.",
+      "parameters": {
+        "array": "metadata.MW",
+        "columns": "profiles.@dynamic_profile_columns"
+      }
+    },
+    {
+      "rule_id": "sample_prefix_resolution",
+      "level": "must",
+      "kind": "prefix_resolves_to_headers",
+      "artifacts": ["metadata", "profiles", "sample_annotations"],
+      "description": "Every metadata or sample-annotation profile_prefix matches at least one dynamic profile column and maps to only one sample row per source.",
+      "parameters": {
+        "prefix_sources": ["metadata.samples[].profile_prefix", "sample_annotations.profile_prefix"],
+        "headers": "profiles.@dynamic_profile_columns",
+        "separator": "|"
+      }
+    },
+    {
+      "rule_id": "quantitative_contrast_required",
+      "level": "must",
+      "kind": "minimum_items_by_mode",
+      "artifacts": ["metadata", "differential_abundance"],
+      "description": "Quantitative mode declares at least one contrast and contains at least one differential-abundance row.",
+      "parameters": {
+        "mode": "quantitative",
+        "array": "metadata.quantitative_analysis.contrasts",
+        "minimum": 1
+      }
+    },
+    {
+      "rule_id": "peptide_coordinates",
+      "level": "must",
+      "kind": "ordered_inclusive_coordinates",
+      "artifacts": ["peptide_map"],
+      "description": "Peptide coordinates are one-based and inclusive: 1 <= start <= end <= protein_length.",
+      "parameters": {
+        "start": "peptide_map.start",
+        "end": "peptide_map.end",
+        "limit": "peptide_map.protein_length"
+      }
+    },
+    {
+      "rule_id": "network_endpoint_difference",
+      "level": "must",
+      "kind": "column_values_differ",
+      "artifacts": ["network_edges"],
+      "description": "Network source and target differ on every row; contract 1.0 transfer packages contain no self-edges.",
+      "parameters": {
+        "left": "network_edges.source",
+        "right": "network_edges.target"
+      }
+    },
+    {
+      "rule_id": "network_node_profile_fallback",
+      "level": "must",
+      "kind": "direct_or_fallback_reference",
+      "artifacts": ["network_nodes", "profiles"],
+      "description": "Each network node either resolves node_id directly to Viewer_ID or resolves its non-empty protein_id to profiles.protein_id.",
+      "parameters": {
+        "direct": ["network_nodes.node_id", "profiles.Viewer_ID"],
+        "fallback": ["network_nodes.protein_id", "profiles.protein_id"]
+      }
+    },
+    {
+      "rule_id": "point_profile_intensity_agreement",
+      "level": "must",
+      "kind": "wide_long_value_agreement",
+      "artifacts": ["profiles", "profile_point_stats"],
+      "description": "Point-stat profile intensity agrees with the corresponding profiles.tsv value, including missingness, within the documented floating-point tolerance.",
+      "parameters": {
+        "row_key": "profile_point_stats.profile_id",
+        "column_key": "profile_point_stats.profile_col",
+        "value": "profile_point_stats.profile_intensity",
+        "wide_table": "profiles"
+      }
+    },
+    {
+      "rule_id": "evidence_profile_index_range",
+      "level": "must",
+      "kind": "one_based_index_into_columns",
+      "artifacts": ["profiles", "profile_peptide_evidence"],
+      "description": "Evidence profile_index is one-based and selects an entry in viewer_manifest.profile_columns.",
+      "parameters": {
+        "index": "profile_peptide_evidence.profile_index",
+        "columns": "viewer_manifest.profile_columns"
+      }
+    },
+    {
+      "rule_id": "evidence_bucket_assignment",
+      "level": "must",
+      "kind": "shard_bucket_assignment",
+      "artifacts": ["profile_peptide_evidence"],
+      "description": "Every evidence row occurs in the shard computed from the JavaScript UTF-16 code-unit sum of profile_id modulo the declared shard count.",
+      "parameters": {
+        "key": "profile_peptide_evidence.profile_id",
+        "algorithm": "javascript-utf16-code-unit-sum-v1",
+        "shard_count": "viewer_manifest.files.profile_peptide_evidence_shard_count"
+      }
+    },
+    {
+      "rule_id": "evidence_union_row_count",
+      "level": "must",
+      "kind": "physical_union_count_equals_manifest",
+      "artifacts": ["profile_peptide_evidence"],
+      "description": "Each evidence row occurs in exactly one declared shard and the shard union count equals viewer_manifest.rows.profile_peptide_evidence.",
+      "parameters": {
+        "declared_count": "viewer_manifest.rows.profile_peptide_evidence"
+      }
+    },
+    {
+      "rule_id": "abundance_effect_direction",
+      "level": "must",
+      "kind": "contrast_direction_agreement",
+      "artifacts": ["metadata", "differential_abundance"],
+      "description": "log2_fold_change means log2(numerator / denominator) for the referenced metadata contrast.",
+      "parameters": {
+        "effect": "differential_abundance.log2_fold_change",
+        "contrast": "metadata.quantitative_analysis.contrasts[]"
+      }
+    },
+    {
+      "rule_id": "abundance_significance_defaults",
+      "level": "must",
+      "kind": "derived_significance",
+      "artifacts": ["metadata", "differential_abundance"],
+      "description": "When significant and direction are present, they are derived from both metadata thresholds and the numerator/denominator effect direction.",
+      "parameters": {
+        "thresholds": "metadata.quantitative_analysis.significance_defaults",
+        "adjusted_p_value": "differential_abundance.adjusted_p_value",
+        "effect": "differential_abundance.log2_fold_change",
+        "significant": "differential_abundance.significant",
+        "direction": "differential_abundance.direction"
+      }
+    }
+  ]
+}

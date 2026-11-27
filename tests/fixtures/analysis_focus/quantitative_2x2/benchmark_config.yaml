@@ -1,0 +1,40 @@
+extends: ../../../../main/config/pipeline_config_minimal_template.yaml
+root_dir: "."
+
+project:
+  id: focus_quantitative_2x2
+  name: Analysis-focus quantitative 2x2 fixture
+  species: synthetic
+  version: "v0.1"
+
+input:
+  mode: existing_pcp
+  files:
+    existing_pcp: ../../v0_1_contract_benchmark/input/existing_pcp.tsv
+    fasta: ../../v0_1_contract_benchmark/input/proteins.fasta
+
+paths:
+  existing_pcp: ../../v0_1_contract_benchmark/input/existing_pcp.tsv
+  fraction_annotation: ../../v0_1_contract_benchmark/input/fraction_annotation.tsv
+  protein_annotation: ../../v0_1_contract_benchmark/input/protein_annotation.tsv
+  fasta_file: ../../v0_1_contract_benchmark/input/proteins.fasta
+  calibration_table: ../../v0_1_contract_benchmark/input/calibration_table.tsv
+  output_dir: output
+  reports_dir: reports
+  prepared_dir: output/prepared_inputs
+
+mw_calibration:
+  calibration_table: ../../v0_1_contract_benchmark/input/calibration_table.tsv
+
+manual_fraction_filtering:
+  exclusions:
+    - filename: CTRL1_F04
+      reason: fixture low-quality fraction
+
+analysis_focus:
+  mode: auto
+  calibration:
+    mode: auto
+
+interaction_scoring:
+  enabled: true

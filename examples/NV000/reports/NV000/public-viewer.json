@@ -1,0 +1,24 @@
+{
+  "public_viewer_build": "cv-20261126.2-icp55.1",
+  "site_manifest_sha256": "5d3ddc09b0083dc283c87d5e5344fd462da29dd2824ed456046dd14907a45e2a",
+  "proteins": 904,
+  "fraction_positions": 352,
+  "conventional_display_edges": 3200,
+  "cleavage_features": 6677,
+  "adjusted_individual_priority_ranks": 21,
+  "identical_scientific_and_browser_files": 2709,
+  "changed_data_or_metadata_files": [
+    "browser/metadata.json",
+    "browser/cleavage-index.json",
+    "cleavage/index.tsv"
+  ],
+  "checksummed_files": 2730,
+  "native_reference_panels": [
+    "HSPD1",
+    "UQCRC1",
+    "NDUFAF7",
+    "MTERF4"
+  ],
+  "verified_biological_lanes_per_hit": 8,
+  "pages_commit": "a1cce15732b9de3277268007e766fbba45dc14d4"
+}

@@ -1,0 +1,4 @@
+condition	protein_id	proteoform_id	condition_feature_id	feature_id	apex	left_pp	right_pp	qvalue	call_status
+WT	P001	P001-pf1	WT||CF-P001-pf1	legacy-WT-pf1	2	1	3	0.01	called
+ICP55	P001	P001-pf1	ICP55||CF-P001-pf1	legacy-ICP55-pf1	2	1	3	0.02	called
+ICP55	P001	P001-pf2	ICP55||CF-P001-pf2	legacy-ICP55-pf2	3	2	4	0.03	called

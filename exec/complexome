@@ -1,0 +1,11 @@
+#!/usr/bin/env Rscript
+
+status <- tryCatch(
+  complexProteoformTerminomics::complexome_cli(commandArgs(trailingOnly = TRUE)),
+  error = function(error) {
+    message("complexProteoformTerminomics: ", conditionMessage(error))
+    1L
+  }
+)
+quit(save = "no", status = as.integer(status))
+

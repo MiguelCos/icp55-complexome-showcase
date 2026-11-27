@@ -1,0 +1,6 @@
+{
+  "MAINTITLE": "Complexome pipeline v0.1 contract benchmark",
+  "SPECIES": "synthetic",
+  "VERSION": "v0.1",
+  "COMMENTS": "Two proteins, two conditions, two replicates, four fractions per sample."
+}

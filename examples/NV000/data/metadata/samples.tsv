@@ -1,0 +1,9 @@
+sample_id	source_name	biological_source_group	biological_replicate	replication_status	curation_evidence
+WT1	WT1	WT	1	curated	PRIDE study design and sample_info.tsv, WT heavy and ICP55 KO light from the same paired slice.
+WT2	WT2	WT	2	curated	PRIDE study design and sample_info.tsv, WT heavy and ICP55 KO light from the same paired slice.
+WT3	WT3	WT	3	curated	PRIDE study design and sample_info.tsv, WT heavy and ICP55 KO light from the same paired slice.
+WT4	WT4	WT	4	curated	PRIDE study design and sample_info.tsv, WT heavy and ICP55 KO light from the same paired slice.
+ICP551	ICP551	ICP55	1	curated	PRIDE study design and sample_info.tsv, WT heavy and ICP55 KO light from the same paired slice.
+ICP552	ICP552	ICP55	2	curated	PRIDE study design and sample_info.tsv, WT heavy and ICP55 KO light from the same paired slice.
+ICP553	ICP553	ICP55	3	curated	PRIDE study design and sample_info.tsv, WT heavy and ICP55 KO light from the same paired slice.
+ICP554	ICP554	ICP55	4	curated	PRIDE study design and sample_info.tsv, WT heavy and ICP55 KO light from the same paired slice.

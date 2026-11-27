@@ -1,0 +1,12 @@
+study: NV000
+source_accession: PXD068519
+scientific_run: nv000_20261123_r5
+profile_viewer: nv000_20261124_r5v6
+paired_conditions: [WT, ICP55]
+biological_pairs: 4
+native_fractions_per_pair: 44
+showcase_genes: [HSPD1, UQCRC1, NDUFAF7, MTERF4]
+gaussian_sigma_fractions: 1
+gaussian_radius_fractions: 3
+lane_detection: positive_normalized_source_measurement
+condition_summary: mean_over_available_lanes

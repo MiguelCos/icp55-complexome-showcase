@@ -1,0 +1,2 @@
+source_id	experiment_id	repository	accession	repository_url	citation	license_or_terms	snapshot_object_id	selection_object_id	upstream_provenance_status	upstream_provenance_object_ids	notes
+PXD068519	NV000	PRIDE	PXD068519	https://www.ebi.ac.uk/pride/archive/projects/PXD068519	Kücükköse et al. 2026, doi:10.1038/s41594-026-01876-7	CC0 as recorded by PRIDE	archive-study	selected-files	referenced	archive-study;search-protocol	Acquisition and biological design reported by the source study. NV000 performed its own semi-specific search.

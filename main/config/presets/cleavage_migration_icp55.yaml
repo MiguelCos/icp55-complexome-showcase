@@ -1,0 +1,43 @@
+# Opt-in example for four matched WT-heavy / ICP55-light native lanes.
+# Patterns prioritize existing observations; they do not select the peak calls.
+cleavage_migration:
+  enabled: true
+  paired_replicates: true
+  denominator: WT
+  numerator: ICP55
+  min_reference_sequences: 3
+  peaks:
+    min_replicates: 2
+    min_consecutive: 2
+    min_peak_points: 3
+    min_prominence: 0.20
+    window_height_fraction: 0.25
+    replicate_apex_tolerance: 1
+    pair_apex_tolerance: 3
+    min_joint_fractions: 2
+  network:
+    apex_tolerance: 2
+    window_radius: 6
+    min_joint_fractions: 4
+    min_replicates: 2
+    background_min_proteins: 20
+    background_apex_tolerance: 2
+    background_log2_abundance_tolerance: 1
+    background_width_tolerance: 2
+    background_coverage_tolerance: 2
+  patterns:
+    - name: ICP55
+      orientation: "N"
+      position_min: 1
+      position_max: 120
+      p1: ["Y", "F", "L", "Q", "R"]
+      p1_prime: ["A", "S", "G", "T"]
+  priority:
+    min_abs_log2: 1
+    min_concordant_pairs: 3
+
+# The NV000 review includes both the scientific analysis and its interactive table.
+data_viewer:
+  cleavage_features:
+    enabled: true
+    input_dir: null

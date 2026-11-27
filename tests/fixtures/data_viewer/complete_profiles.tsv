@@ -1,0 +1,6 @@
+entity_id	entity_type	protein_id	gene_name	protein_name	proteoform_id	peptide_id	Pred. Protein MW [kDa]	sample|1	sample|2	sample|3	sample|4
+P001	protein	P001	KIN1	Example kinase			55	10	40	20	5
+P001-pf1	proteoform	P001	KIN1	Example kinase	P001-pf1		55	2	30	8	1
+P001-pf2	proteoform	P001	KIN1	Example kinase	P001-pf2		55	8	10	12	4
+PEPTIDE-pS	peptide	P001	KIN1	Example kinase	P001-pf1	PEPTIDE-pS	55	0	15	5	0
+P002	protein	P002	COMP2	Complex subunit			42	5	12	35	18
