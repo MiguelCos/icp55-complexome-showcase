@@ -1,0 +1,41 @@
+{
+  "title": "Proteolysis and proteoform-aware complexome profiling pipeline - ICP55 KO complexome showcase",
+  "project": {
+    "id": "nv000_20261124_cleave01_off",
+    "title": "Proteolysis and proteoform-aware complexome profiling pipeline - ICP55 KO complexome showcase",
+    "species": "Homo sapiens",
+    "version": "v1",
+    "condition": ""
+  },
+  "profile_calibration_scope": "profile_column",
+  "profile_column_pattern": "^[^|]+\\|[1-9][0-9]*$",
+  "id_column": "Viewer_ID",
+  "value_type": "processed",
+  "protein_annotation": {
+    "source_fasta": "UP000005640_9606_homo_sapiens_reference_2025_03.fasta",
+    "fasta_records": 20598,
+    "fasta_records_with_description": 20598,
+    "exported_proteins": 904,
+    "exported_proteins_with_description": 904
+  },
+  "comments": "Standardized CCprofiler-based workflow export for Proteolysis and proteoform-aware complexome profiling pipeline - ICP55 KO complexome showcase. | Species: Homo sapiens. | Protein abundance source is independent protein-level top-N quantification before proteoform calling. | Fractions per replicate: 44. | Version: v1. | Combined table rows: 24732.",
+  "legend": [
+    "MS intensity per fraction versus fraction number.",
+    "MS intensity per fraction versus fraction number."
+  ],
+  "processing_legend": [
+    "MS intensity per fraction versus fraction number.",
+    "Standardized CCprofiler-based workflow export for NV000 ICP55 mitochondrial complexome semi-specific search. | Species: Homo sapiens. | Protein abundance source is independent protein-level top-N quantification before proteoform calling. | Fractions per replicate: 44. | Version: v1. | Combined table rows: 24732.",
+    "MS intensity per standardized fraction versus fraction number.",
+    "BN PAGE complexome fractionation, 44 post-exclusion fractions across 8 samples.",
+    "Displayed protein/proteoform dataset contains 24,732 features from 1,807 proteins (904 protein; 2,303 proteoform; 21,525 peptide).",
+    "Run-to-run profile correction: loess normalization on post-exclusion peptide intensities; span = 0.1.",
+    "MW calibration: CCprofiler calibrateMW on selected reference MW anchors after fraction-exclusion remapping (44 anchors); predicted MW assigned to standardized fractions.",
+    "Feature finding: CCprofiler protein-feature detection; correlation cutoff = 0.9, window_size = 7, collapse = apex_only, perturb cutoff = 5%.",
+    "Proteoform-aware calling: CCprofiler peptide clustering by average linkage; clusterN = 2, min peptides per cluster = 2, score cutoff = 0.1, adjusted p <= 0.1.",
+    "Strict proteoform QC: min score = 0.6, min peak correlation = 0.7, max peak q-value = 0.05.",
+    "Quantification: topN = 4, quantLevel = proteoform_id, topN selection = proteoform_id.",
+    "Interaction view: 3,200 exported score-ranked edges; score column = interaction_score.",
+    "Species: Homo sapiens."
+  ]
+}

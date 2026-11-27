@@ -1,0 +1,1 @@
+{"layout":"columnar-v1","columns":["condition","protein_id","proteoform_id","feature_id","apex","left_fraction","right_fraction","q_value","call_status","condition_feature_id"],"data":[["ICP55"],["Q9HD33"],["Q9HD33"],["ICP55||Q9HD33||apex23||5-32||Q9HD33"],[23],[5],[32],[0.0184024703922375],["called"],["ICP55||Q9HD33||apex23||5-32||Q9HD33"]],"row_count":1}
