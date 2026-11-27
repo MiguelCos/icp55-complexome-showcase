@@ -20,5 +20,35 @@
     "MTERF4"
   ],
   "verified_biological_lanes_per_hit": 8,
-  "pages_commit": "a1cce15732b9de3277268007e766fbba45dc14d4"
+  "pages_commit": "a1cce15732b9de3277268007e766fbba45dc14d4",
+  "live_checks": {
+    "url": "https://miguelcos.github.io/icp55-complexome-showcase/",
+    "checked_utc": "2026-11-27T10:41:22+00:00",
+    "github_pages_status": "built",
+    "http_200_matching_release_bytes": [
+      "index.html",
+      "viewer_manifest.json",
+      "quant_viewer/index.html",
+      "minimal_viewer/index.html",
+      "browser/protein-index.json",
+      "browser/network-edges.json",
+      "browser/cleavage-index.json",
+      "cleavage/index.tsv"
+    ],
+    "http_404": [
+      "cleavage/network.tsv",
+      "cleavage/network_lanes.tsv",
+      "cleavage/prioritized_network.tsv",
+      "browser/cleavage-prioritized-network.json",
+      "browser/shards/cleavage-network/cleavage-network-000.json",
+      "browser/shards/cleavage-network-lanes/cleavage-network-lanes-000.json",
+      "upstream_manifest.json"
+    ],
+    "chromium_verified": [
+      "eight measured lane panels for each of HSPD1, UQCRC1, NDUFAF7 and MTERF4",
+      "HSPD1 sequence map",
+      "conventional network",
+      "no cleavage network controls or requests"
+    ]
+  }
 }
